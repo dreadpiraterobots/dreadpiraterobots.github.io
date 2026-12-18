@@ -1,0 +1,16 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="{{ "/" | relURL }}" rel="home">
+      <img src="{{ site.Params.logo | relURL }}" alt="{{ site.Title }}" width="262" height="80">
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        {{- $current := . }}
+        {{- range site.Menus.main }}
+        <li><a href="{{ .URL | relURL }}"{{ if eq (.URL | relURL) $current.RelPermalink }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+  </div>
+  {{- if .IsHome }}<p class="wrap tagline">{{ site.Params.tagline }}</p>{{ end }}
+</header>

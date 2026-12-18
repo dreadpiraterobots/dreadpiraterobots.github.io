@@ -1,0 +1,10 @@
+{{ define "main" }}
+<header class="page-header">
+  <h1>Inconceivable!</h1>
+</header>
+<div class="entry-content">
+  <p>You keep using that URL. I do not think it means what you think it means.</p>
+  <p>Try the <a href="{{ "/" | relURL }}">front page</a> or the <a href="{{ "archives/" | relURL }}">full archive</a>.</p>
+</div>
+{{- partial "legacy-redirects.html" . }}
+{{ end }}

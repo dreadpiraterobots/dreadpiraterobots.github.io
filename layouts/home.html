@@ -1,0 +1,9 @@
+{{ define "main" }}
+<h1 class="visually-hidden">{{ site.Title }}</h1>
+{{- $pager := .Paginate (where site.RegularPages "Section" "posts") }}
+{{- if eq $pager.PageNumber 1 }}{{ partial "legacy-redirects.html" . }}{{ end }}{{/* catches /?p=123 shortlinks */}}
+<div class="cards">
+  {{- range $pager.Pages }}{{ partial "card.html" . }}{{ end }}
+</div>
+{{- partial "pager.html" $pager }}
+{{ end }}

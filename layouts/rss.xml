@@ -1,0 +1,29 @@
+{{- $pages := where site.RegularPages "Section" "posts" }}
+{{- if not .IsHome }}{{ $pages = .RegularPages }}{{ end }}
+{{- $pages = first site.Config.Services.RSS.Limit $pages }}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} – {{ site.Title }}{{ end }}</title>
+    <link>{{ .Permalink }}</link>
+    <description>{{ site.Params.tagline }}</description>
+    <language>{{ site.Language.Locale }}</language>
+    {{- with $pages }}<lastBuildDate>{{ (index . 0).Lastmod.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</lastBuildDate>{{ end }}
+    {{- with .OutputFormats.Get "RSS" }}
+    <atom:link href="{{ .Permalink }}" rel="self" type="application/rss+xml" />
+    {{- end }}
+    {{- range $pages }}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ .Permalink }}</link>
+      <guid isPermaLink="true">{{ .Permalink }}</guid>
+      <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
+      {{- range .Params.categories }}<category>{{ . }}</category>{{ end }}
+      <description>{{ .Description | default .Summary | plainify | htmlUnescape | transform.XMLEscape | safeHTML }}</description>
+      {{- $html := .Content | replaceRE `(src|href)="/` (printf `$1="%s` site.BaseURL) | replaceRE `[\x00-\x08\x0B\x0C\x0E-\x1F]` "" }}
+      {{- with .Params.image }}{{ $html = printf `<p><img src="%s" alt=""></p>%s` (. | absURL) $html }}{{ end }}
+      <content:encoded>{{ $html | transform.XMLEscape | safeHTML }}</content:encoded>
+    </item>
+    {{- end }}
+  </channel>
+</rss>

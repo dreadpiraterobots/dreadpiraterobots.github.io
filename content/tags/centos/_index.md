@@ -1,0 +1,5 @@
+---
+title: CentOS
+slug: centos
+---
+

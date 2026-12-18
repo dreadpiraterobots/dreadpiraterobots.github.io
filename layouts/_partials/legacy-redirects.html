@@ -1,0 +1,26 @@
+{{- /* GitHub Pages can't do server-side redirects, so map old WordPress URL shapes here. */}}
+{{- $ids := dict }}
+{{- range site.RegularPages }}{{ $p := . }}{{ with .Params.wp_id }}{{ $ids = merge $ids (dict (string .) $p.RelPermalink) }}{{ end }}{{ end }}
+{{- $posts := slice }}
+{{- range site.RegularPages }}{{ $posts = $posts | append .RelPermalink }}{{ end }}
+<script>
+(function () {
+  var ids = {{ $ids | jsonify | safeJS }}, pages = {{ $posts | jsonify | safeJS }};
+  var l = window.location, path = l.pathname, q = new URLSearchParams(l.search), to = null, m;
+  if (q.get("p") && ids[q.get("p")]) to = ids[q.get("p")];                       // /?p=1234
+  else if (q.get("page_id") && ids[q.get("page_id")]) to = ids[q.get("page_id")];
+  else if (q.get("s")) to = "/archives/";                                        // old search
+  else if (/^\/(feed|comments\/feed)\/?$/.test(path)) to = "/index.xml";
+  else if (path === "/home-2/") to = "/";
+  else if ((m = path.match(/^\/(\d{4})(?:\/\d{2})?(?:\/\d{2})?\/?(?:page\/\d+\/?)?$/))) to = "/archives/#y" + m[1];
+  else {
+    // attachment pages and other children of a real page: /2023/07/post-slug/img_8587/
+    for (var i = 0; i < pages.length; i++) {
+      if (pages[i] !== "/" && path.indexOf(pages[i]) === 0 && path !== pages[i]) { to = pages[i]; break; }
+    }
+    // trailing feed/amp variants: /category/x/feed/, /2022/01/slug/amp/
+    if (!to && (m = path.match(/^(.*\/)(feed|amp|embed)\/?$/))) to = m[1];
+  }
+  if (to && to !== path) l.replace(to + l.hash);
+})();
+</script>

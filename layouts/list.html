@@ -1,0 +1,12 @@
+{{ define "main" }}
+<header class="page-header">
+  {{- with .Data.Singular }}<p class="kicker">{{ . | humanize }}</p>{{ end }}
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}<p>{{ . }}</p>{{ end }}
+</header>
+{{- $pager := .Paginate .RegularPages }}
+<div class="cards">
+  {{- range $pager.Pages }}{{ partial "card.html" . }}{{ end }}
+</div>
+{{- partial "pager.html" $pager }}
+{{ end }}

@@ -1,0 +1,5 @@
+---
+title: WHOIS
+slug: whois
+---
+

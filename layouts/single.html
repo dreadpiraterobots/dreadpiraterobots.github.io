@@ -1,0 +1,37 @@
+{{ define "main" }}
+{{- $isPost := eq .Section "posts" }}
+<article class="entry">
+  <header class="entry-header">
+    {{- if $isPost }}{{ partial "meta-cats.html" . }}{{ end }}
+    <h1 class="entry-title">{{ .Title }}</h1>
+    {{- if $isPost }}
+    <p class="meta">
+      <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      · {{ .ReadingTime }} min read
+      {{- with .Params.legacy_comments }} · <a href="#comments">{{ len . }} comment{{ if ne (len .) 1 }}s{{ end }}</a>{{ end }}
+    </p>
+    {{- end }}
+  </header>
+  {{- with .Params.image }}
+  <figure class="featured">
+    <img src="{{ . | relURL }}" alt="{{ $.Params.image_alt | default "" }}">
+    {{- with $.Params.image_caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+  </figure>
+  {{- end }}
+  <div class="entry-content">
+    {{ .Content }}
+  </div>
+  {{- if $isPost }}
+  <footer class="entry-footer">
+    {{- with .GetTerms "tags" }}
+    <p class="tags">{{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a> {{ end }}</p>
+    {{- end }}
+    <nav class="post-nav" aria-label="More posts">
+      {{- with .PrevInSection }}<a rel="next" href="{{ .RelPermalink }}"><span>Newer</span>{{ .Title }}</a>{{ else }}<span></span>{{ end }}
+      {{- with .NextInSection }}<a rel="prev" href="{{ .RelPermalink }}"><span>Older</span>{{ .Title }}</a>{{ end }}
+    </nav>
+  </footer>
+  {{- partial "comments.html" . }}
+  {{- end }}
+</article>
+{{ end }}

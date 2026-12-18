@@ -1,0 +1,17 @@
+<article class="card">
+  {{- with .Params.image }}
+  <a class="card-image" href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true">
+    <img src="{{ . | relURL }}" alt="" loading="lazy">
+  </a>
+  {{- end }}
+  <div class="card-body">
+    {{- partial "meta-cats.html" . }}
+    <h2 class="card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    <p class="card-summary">{{ .Description | default .Summary | plainify | htmlUnescape | truncate 220 }}</p>
+    <p class="meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      {{- with .Params.legacy_comments }} · {{ len . }} comment{{ if ne (len .) 1 }}s{{ end }}{{ end }}
+      · {{ .ReadingTime }} min read
+    </p>
+  </div>
+</article>

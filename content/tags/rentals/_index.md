@@ -1,0 +1,5 @@
+---
+title: Rentals
+slug: rentals
+---
+

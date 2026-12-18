@@ -1,0 +1,5 @@
+---
+title: Technology
+slug: technology
+---
+

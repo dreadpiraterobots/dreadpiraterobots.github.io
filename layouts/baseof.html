@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale | default "en" }}">
+<head>
+  {{- partial "head.html" . }}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  {{- partial "header.html" . }}
+  <div class="wrap layout">
+    <main id="main">
+      {{- block "main" . }}{{ end }}
+    </main>
+    {{- partial "sidebar.html" . }}
+  </div>
+  <footer class="site-footer">
+    <p class="motto" aria-label="{{ site.Params.motto }}">{{ site.Params.motto }}</p>
+    <p class="colophon">© {{ now.Year }} {{ site.Params.author }} · <a href="{{ "index.xml" | relURL }}">RSS</a> · <a href="{{ "disclaimer/" | relURL }}">Disclaimer</a> · <a href="{{ "faq/" | relURL }}">FAQ</a></p>
+  </footer>
+</body>
+</html>

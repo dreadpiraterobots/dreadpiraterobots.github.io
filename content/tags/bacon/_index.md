@@ -1,0 +1,5 @@
+---
+title: bacon
+slug: bacon
+---
+

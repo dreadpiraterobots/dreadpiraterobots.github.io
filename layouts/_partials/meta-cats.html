@@ -1,0 +1,5 @@
+{{- with .Params.leaf_categories }}
+<p class="cats">
+  {{- range $i, $c := . }}{{ if $i }} / {{ end }}{{ with site.GetPage (printf "/categories/%s" ($c | urlize)) }}<a href="{{ .RelPermalink }}">{{ $c }}</a>{{ else }}{{ $c }}{{ end }}{{ end -}}
+</p>
+{{- end }}

@@ -1,0 +1,74 @@
+baseURL = "https://dreadpiraterobots.ca/"
+locale = "en-ca"
+title = "Dread Pirate Robots"
+enableRobotsTXT = true
+enableGitInfo = false
+summaryLength = 40
+
+[params]
+  tagline = "A pleasure cruise at night through the eel-infested waters of infosec"
+  description = "Stories about cooking, technology, music, family, and the great outdoors. Life in Ottawa. Thoughts on being an immigrant. Also some travel."
+  author = "Adam Barnett"
+  logo = "/wp-content/uploads/2021/09/dpr-wp-header-white-1.png"
+  favicon = "/wp-content/uploads/2021/03/cropped-dreadpiraterobots-logo.png"
+  avatar = "/wp-content/uploads/2021/09/barnetts.jpg"
+  mastodon = "https://infosec.exchange/@dreadpir8robots"
+  mastodonHandle = "@dreadpir8robots@infosec.exchange"
+  motto = "AUT VIAM INVENIAM AUT FACIAM"
+  cloudHeading = "Fencing. Fighting. Torture. Poison. True Love. <del>Hate</del>. Revenge. Giants."
+
+[pagination]
+  pagerSize = 7
+  path = "page"
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+
+# Keep WordPress URL shapes: /YYYY/MM/slug/ (set per post), /category/x/, /tag/x/
+[permalinks]
+  [permalinks.term]
+    categories = "/category/:slug/"
+    tags = "/tag/:slug/"
+  [permalinks.taxonomy]
+    categories = "/category/"
+    tags = "/tag/"
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true   # converted posts contain clean <figure>/<aside> HTML blocks
+  [markup.highlight]
+    style = "monokai"
+    noClasses = true
+    tabWidth = 4
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML"]
+  taxonomy = ["HTML"]
+  term = ["HTML", "RSS"]
+
+[services.rss]
+  limit = 20
+
+[menus]
+  [[menus.main]]
+    name = "Technology"
+    url = "/category/technology/"
+    weight = 10
+  [[menus.main]]
+    name = "Food"
+    url = "/category/food/"
+    weight = 20
+  [[menus.main]]
+    name = "Outdoors"
+    url = "/category/outdoors/"
+    weight = 30
+  [[menus.main]]
+    name = "Longreads"
+    url = "/tag/longreads/"
+    weight = 40
+  [[menus.main]]
+    name = "About"
+    url = "/tag/about-me/"
+    weight = 50

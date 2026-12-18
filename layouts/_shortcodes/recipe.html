@@ -1,0 +1,48 @@
+{{- /* Recipe card. Data lives in the page's front matter under `recipe:`. */}}
+{{- with .Page.Params.recipe }}
+<section class="recipe" id="recipe" aria-labelledby="recipe-name">
+  <header class="recipe-head">
+    {{- with .image }}<img class="recipe-image" src="{{ . | relURL }}" alt="" loading="lazy">{{ end }}
+    <div>
+      <h2 id="recipe-name">{{ .name }}</h2>
+      {{- with .summary }}<p class="recipe-summary">{{ . }}</p>{{ end }}
+      <button type="button" class="recipe-print" onclick="window.print()">Print recipe</button>
+    </div>
+  </header>
+  <dl class="recipe-facts">
+    {{- with .course }}<div><dt>Course</dt><dd>{{ . }}</dd></div>{{ end }}
+    {{- with .cuisine }}<div><dt>Cuisine</dt><dd>{{ . }}</dd></div>{{ end }}
+    {{- range .times }}<div><dt>{{ .label }}</dt><dd>{{ .value }}</dd></div>{{ end }}
+    {{- with .servings }}<div><dt>Servings</dt><dd>{{ . }}</dd></div>{{ end }}
+    {{- with .calories }}<div><dt>Calories</dt><dd>{{ . }}</dd></div>{{ end }}
+  </dl>
+  {{- with .equipment }}
+  <h3>Equipment</h3>
+  <ul class="recipe-equipment">
+    {{- range . }}<li>{{ .name }}{{ with .notes }} <span class="note">{{ . }}</span>{{ end }}</li>{{ end }}
+  </ul>
+  {{- end }}
+  <h3>Ingredients</h3>
+  {{- range .ingredients }}
+  {{- with .name }}<h4>{{ . }}</h4>{{ end }}
+  <ul class="recipe-ingredients">
+    {{- range .items }}
+    <li>{{ with .amount }}<span class="amount">{{ . }}</span> {{ end }}{{ with .unit }}<span class="unit">{{ . }}</span> {{ end }}{{ .name }}{{ with .notes }} <span class="note">{{ . }}</span>{{ end }}</li>
+    {{- end }}
+  </ul>
+  {{- end }}
+  <h3>Instructions</h3>
+  {{- range .instructions }}
+  {{- with .name }}<h4>{{ . }}</h4>{{ end }}
+  <ol class="recipe-steps">
+    {{- range .items }}
+    <li>{{ .text | safeHTML }}{{ with .image }}<img src="{{ . | relURL }}" alt="" loading="lazy">{{ end }}</li>
+    {{- end }}
+  </ol>
+  {{- end }}
+  {{- with .notes }}
+  <h3>Notes</h3>
+  <div class="recipe-notes">{{ . | safeHTML }}</div>
+  {{- end }}
+</section>
+{{- end }}

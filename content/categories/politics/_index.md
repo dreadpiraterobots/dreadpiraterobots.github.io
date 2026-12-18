@@ -1,0 +1,5 @@
+---
+title: Politics
+slug: politics
+---
+

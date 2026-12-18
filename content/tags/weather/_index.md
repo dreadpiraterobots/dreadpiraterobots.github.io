@@ -1,0 +1,5 @@
+---
+title: Weather
+slug: weather
+---
+

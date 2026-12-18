@@ -1,0 +1,24 @@
+{{- /* schema.org Recipe structured data, built from the front matter `recipe` block. */}}
+{{- $p := .page }}{{ $r := .r }}
+{{- $ld := dict "@context" "https://schema.org" "@type" "Recipe" "name" $r.name "description" ($r.summary | default "") "datePublished" ($p.Date.Format "2006-01-02") "author" (dict "@type" "Person" "name" site.Params.author) }}
+{{- with $r.image }}{{ $ld = merge $ld (dict "image" (slice (. | absURL))) }}{{ end }}
+{{- with $r.course }}{{ $ld = merge $ld (dict "recipeCategory" .) }}{{ end }}
+{{- with $r.cuisine }}{{ $ld = merge $ld (dict "recipeCuisine" .) }}{{ end }}
+{{- with $r.servings }}{{ $ld = merge $ld (dict "recipeYield" .) }}{{ end }}
+{{- with $r.calories }}{{ $ld = merge $ld (dict "nutrition" (dict "@type" "NutritionInformation" "calories" .)) }}{{ end }}
+{{- range $r.times }}
+  {{- if and .iso (eq .label "Prep Time") }}{{ $ld = merge $ld (dict "prepTime" .iso) }}{{ end }}
+  {{- if and .iso (eq .label "Cook Time") }}{{ $ld = merge $ld (dict "cookTime" .iso) }}{{ end }}
+  {{- if and .iso (eq .label "Total Time") }}{{ $ld = merge $ld (dict "totalTime" .iso) }}{{ end }}
+{{- end }}
+{{- $ing := slice }}
+{{- range $r.ingredients }}{{ range .items }}
+  {{- $ing = $ing | append (delimit (slice (.amount | default "") (.unit | default "") (.name | default "")) " " | strings.TrimSpace) }}
+{{- end }}{{ end }}
+{{- $ld = merge $ld (dict "recipeIngredient" $ing) }}
+{{- $steps := slice }}
+{{- range $r.instructions }}{{ range .items }}
+  {{- $steps = $steps | append (dict "@type" "HowToStep" "text" (.text | plainify | htmlUnescape)) }}
+{{- end }}{{ end }}
+{{- $ld = merge $ld (dict "recipeInstructions" $steps) }}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>

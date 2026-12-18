@@ -1,0 +1,11 @@
+#!/bin/sh
+# Refuse to push while any content is marked as a draft: this repo is public,
+# so anything pushed is readable on GitHub even if Hugo doesn't publish it.
+drafts=$(git grep -lE '^draft:[[:space:]]*true' HEAD -- content/ 2>/dev/null | sed 's/^HEAD://')
+if [ -n "$drafts" ]; then
+  echo "pre-push: refusing to push; these files are still drafts:" >&2
+  echo "$drafts" | sed 's/^/  /' >&2
+  echo "Finish them (remove 'draft: true') or keep them out of the pushed branch." >&2
+  echo "Override with: git push --no-verify" >&2
+  exit 1
+fi

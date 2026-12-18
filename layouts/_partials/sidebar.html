@@ -1,0 +1,44 @@
+<aside class="sidebar" aria-label="Sidebar">
+  <section class="widget about">
+    <h2 class="widget-title">About Me</h2>
+    <img src="{{ site.Params.avatar | relURL }}" alt="" width="200" height="200" loading="lazy">
+    <h3 class="about-name">Adam BARNETT</h3>
+    <p>35 years messing about with computers, 15+ years professionally. Former tech ops gone full infosec.</p>
+    <p>I write for <a href="{{ "tag/about-me/" | relURL }}">myself</a>. If you find anything here useful or entertaining, so much the better.</p>
+    <p class="handle"><a rel="me" href="{{ site.Params.mastodon }}">{{ site.Params.mastodonHandle }}</a></p>
+  </section>
+
+  <section class="widget">
+    <h2 class="widget-title">{{ site.Params.cloudHeading | safeHTML }}</h2>
+    <p class="cloud">
+      {{- $max := 1 }}
+      {{- range site.Taxonomies.categories }}{{ if gt .Count $max }}{{ $max = .Count }}{{ end }}{{ end }}
+      {{- range site.Taxonomies.categories.Alphabetical }}
+      {{- $size := add 100 (div (mul 60 (sub .Count 1)) (math.Max 1 (sub $max 1))) }}
+      <a href="{{ .Page.RelPermalink }}" style="font-size:{{ $size }}%" title="{{ .Page.Title }} ({{ .Count }})">{{ .Page.Title }}</a>
+      {{- end }}
+    </p>
+  </section>
+
+  <section class="widget">
+    <h2 class="widget-title">Latest Capers</h2>
+    <ul class="recent">
+      {{- range first 5 (where site.RegularPages "Section" "posts") }}
+      <li>
+        {{- with .Params.image }}<img src="{{ . | relURL }}" alt="" loading="lazy" width="64" height="64">{{ end }}
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+
+  <section class="widget">
+    <h2 class="widget-title">Classic Blunders</h2>
+    <ul class="archives">
+      {{- range (where site.RegularPages "Section" "posts").GroupByDate "2006" }}
+      <li><a href="{{ "archives/" | relURL }}#y{{ .Key }}">{{ .Key }}</a> <span>({{ len .Pages }})</span></li>
+      {{- end }}
+    </ul>
+  </section>
+</aside>
