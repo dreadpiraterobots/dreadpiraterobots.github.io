@@ -11,7 +11,6 @@ categories:
 leaf_categories:
 - Family
 - Travel
-tags: []
 image: /wp-content/uploads/2023/10/IMG_8703.jpg
 image_caption: The quay to my heart.
 image_alt: The quay at Wells-next-the-Sea, a port town on the English North Norfolk coast. Shipping vessels are tired up in the foreground, and a large warehouse in the background has been converted into apartments.

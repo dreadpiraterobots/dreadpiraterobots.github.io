@@ -406,9 +406,11 @@ def main() -> None:
         desc = plain(p["excerpt"]["rendered"])
         if desc:
             fm["description"] = desc
-        if p["type"] == "post":
+        # Pages can carry categories/tags too (e.g. FAQ and Disclaimer are tagged "About Me").
+        if p.get("categories"):
             fm["categories"] = with_ancestors(p["categories"])
             fm["leaf_categories"] = [cats[i]["name"] for i in p["categories"] if cats[i]["slug"] != "uncategorized"]
+        if p.get("tags"):
             fm["tags"] = [html.unescape(tags[t]["name"]) for t in p["tags"]]
         if p.get("featured_media") and p["featured_media"] in media:
             m = media[p["featured_media"]]

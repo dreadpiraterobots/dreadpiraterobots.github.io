@@ -11,7 +11,6 @@ categories:
 leaf_categories:
 - Food
 - Recipes
-tags: []
 image: /wp-content/uploads/2022/06/overnight-oats-served.jpg
 image_caption: Avena sativa, what a wonderful phrase
 image_alt: Photo of a white bowl from above. The bowl contains overnight oats, with halved strawberries and blueberries arranged on top resembling a flower. The bowl rests on a blue oilcloth.

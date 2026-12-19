@@ -5,6 +5,12 @@ lastmod: '2021-09-28T15:14:07-04:00'
 slug: disclaimer
 url: /disclaimer/
 description: If you follow a recipe you find here, you may end up with delicious food, but you might not. You’re better off buying a cookbook.
+categories:
+- Food
+leaf_categories:
+- Food
+tags:
+- About Me
 image: /wp-content/uploads/2021/09/adam-chef.jpg
 image_caption: Let’s play chefs!
 wp_id: 960

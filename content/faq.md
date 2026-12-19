@@ -5,6 +5,12 @@ lastmod: '2022-10-11T01:10:07-04:00'
 slug: faq
 url: /faq/
 description: 'No-one: Me: that’s a great question, and I’m glad you asked.'
+categories:
+- Family
+leaf_categories:
+- Family
+tags:
+- About Me
 image: /wp-content/uploads/2021/09/use-your-brain.jpg
 image_caption: ЯOЯЯIM ЯOЯЯIM
 wp_id: 658
