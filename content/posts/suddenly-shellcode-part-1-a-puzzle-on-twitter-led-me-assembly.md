@@ -4,6 +4,7 @@ date: '2022-10-13T11:14:35-04:00'
 lastmod: '2022-11-06T02:31:23-05:00'
 slug: suddenly-shellcode-part-1-a-puzzle-on-twitter-led-me-assembly
 url: /2022/10/suddenly-shellcode-part-1-a-puzzle-on-twitter-led-me-assembly/
+author: Adam Barnett
 description: I tried to grok an arcane Bash one-liner, left my comfort zone, and confronted shellcode and assembly for the first time.
 categories:
 - Learning By Doing
@@ -133,7 +134,7 @@ Let’s look at man proc:
 
 > This file can be used to access the pages of a process’s memory through open(2), read(2), and lseek(2).
 >
-> — proc man page
+> <cite>proc man page</cite>
 
 So mem can be read but I’m still not sure how without writing some C or Python or something – and the man page doesn’t seem to explain why there’s an I/O error.
 
@@ -143,13 +144,13 @@ We get an explanation for the I/O error above:
 
 > Since the first page in a process is never mapped (so that [dereferencing a NULL pointer](https://www.youtube.com/watch?v=bLHL75H_VEM) fails cleanly rather than unintendedly accessing actual memory), reading the first byte of `/proc/$pid/mem` always yield an I/O error.
 >
-> — “[How do I read from /proc/$pid/mem under Linux?](https://unix.stackexchange.com/questions/6301/how-do-i-read-from-proc-pid-mem-under-linux)” on StackExchange by [Gilles](https://unix.stackexchange.com/users/885/)
+> <cite>“[How do I read from /proc/$pid/mem under Linux?](https://unix.stackexchange.com/questions/6301/how-do-i-read-from-proc-pid-mem-under-linux)” on StackExchange by [Gilles](https://unix.stackexchange.com/users/885/)</cite>
 
 We also get a reminder that maps is essentially a directory listing for what lives where within mem:
 
 > The way to find out what parts of the process memory are mapped is to read `/proc/$pid/maps`. This file contains one line per mapped region.
 >
-> — [How do I read from /proc/$pid/mem under Linux?](https://unix.stackexchange.com/questions/6301/how-do-i-read-from-proc-pid-mem-under-linux)” on StackExchange by [Gilles](https://unix.stackexchange.com/users/885/)
+> <cite>[How do I read from /proc/$pid/mem under Linux?](https://unix.stackexchange.com/questions/6301/how-do-i-read-from-proc-pid-mem-under-linux)” on StackExchange by [Gilles](https://unix.stackexchange.com/users/885/)</cite>
 
 In the case of my Bash shell, the whole of maps is kinda long at ~50 lines, but the last entry describes the location in memory of vdso, which is something which was mentioned in the original Bash command.
 
@@ -166,7 +167,7 @@ vdso stands for virtual dynamic shared object:
 
 > a small shared library that the kernel automatically maps into the address space of all user-space applications. Applications usually do not need to concern themselves with these details as the vDSO is most commonly called by the C library. This way you can code in the normal way using standard functions and the C library will take care of using any functionality that is available via the vDSO.
 >
-> — vdso man page
+> <cite>vdso man page</cite>
 
 So the kernel is exposing something into userspace. Hmm. Why does the vDSO exist at all? The man page has you covered:
 
@@ -174,7 +175,7 @@ So the kernel is exposing something into userspace. Hmm. Why does the vDSO exist
 >
 > The rest of this documentation is geared toward the curious and/or C library writers rather than general developers. If you’re trying to call the vDSO in your own application rather than using the C library, you’re most likely doing it wrong.
 >
-> — vdso man page
+> <cite>vdso man page</cite>
 
 Solid advice in general no doubt, but in this context this makes sense; looks like the one-liner sneakily patches something into vdso: an area of memory which handles frequently-used system calls but which is accessible from within userspace. Part of me is wondering how security for vdso is handled, but at least I know at a high level what vdso is now, and where to find it in the context of the memory of this particular Bash Shell instance.
 
@@ -205,7 +206,7 @@ Thank you Erik. A quick reminder for the rest of us:
 
 > A small piece of code, used as the payload of a virus or other malware, that launches a shell so that the attacker can control the compromised computer.
 >
-> — [Wiktionary, “shellcode”](https://en.wiktionary.org/wiki/shellcode)
+> <cite>[Wiktionary, “shellcode”](https://en.wiktionary.org/wiki/shellcode)</cite>
 
 The term can encompass similar code which does something else useful to an attacker, but in general it makes sense: get shell, perform arbitrary operations on compromised host.
 
@@ -237,8 +238,8 @@ $ ndisasm -b 64 -p intel <( base64 -d<<<6xNfanteweYC/8ZqWlgPBWo8WA8F6Oj///8vYmlu
 
 Is this correctly disassembled though? Actually, yes! Poking about on Twitter, I realized at this point that I’d missed a quote-tweet by Anisse who not only provided analysis of the shellcode from Erik’s one-liner, but a [review of a significant number of other sneaky solutions](https://twitter.com/Aissn/status/1572492235454959616) to the original chmod puzzle posed by Tavis.
 
-> If you assume you're on x86_64, why not run your code directly ?
-> Overwrite the current process (shell) memory with a shellcode (followed by many jmp 0xfffffffffffffffe), at the vdso address.
+> If you assume you're on x86_64, why not run your code directly ?\
+> Overwrite the current process (shell) memory with a shellcode (followed by many jmp 0xfffffffffffffffe), at the vdso address.\
 > I have annotated the shellcode below for your viewing pleasure. <https://t.co/6vW22myTan> [pic.twitter.com/6q0lGca6bc](https://t.co/6q0lGca6bc)
 >
 > — Anisse (@Aissn) [September 21, 2022](https://twitter.com/Aissn/status/1572492224923054080?ref_src=twsrc%5Etfw)

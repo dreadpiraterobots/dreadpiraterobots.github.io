@@ -4,6 +4,7 @@ date: '2022-07-11T14:39:03-04:00'
 lastmod: '2022-08-09T15:44:57-04:00'
 slug: morning-work-email-triage-the-coffee-to-results-pipeline
 url: /2022/07/morning-work-email-triage-the-coffee-to-results-pipeline/
+author: Adam Barnett
 description: Flagging email using my phone while I sip my coffee allows me to approach my desk each morning able to focus on what’s important, instead of whatever I happen to see first.
 categories:
 - Technology

@@ -4,6 +4,7 @@ date: '2021-10-02T00:51:06-04:00'
 lastmod: '2021-10-02T02:11:05-04:00'
 slug: giant-bacon-and-gruyere-quiche
 url: /2021/10/giant-bacon-and-gruyere-quiche/
+author: Adam Barnett
 description: 20 eggs seems like a lot, and it is. The quiche is delicious, and it stores well for at least 48 hours. It might stay nice for longer, but, well… we ate it.
 categories:
 - Food
@@ -84,12 +85,15 @@ recipe:
   - name: Pie dough & blind bake
     items:
     - text: Combine salt and flour in a large bowl.
+      uses: 454 g Cake flour, 2 tbsp Salt
     - text: Cut cold unsalted butter into thumb-width cubes.
+      uses: 454 g Unsalted butter
     - text: Toss butter cubes in the flour mixture to coat them.
     - text: Working quickly to avoid letting the butter warm up too much, squash the butter cubes flat.
       image: /wp-content/uploads/2021/09/flour-butter.jpg
     - text: Use a spoon or fork or something that isn't your hand to search for any butter lumps which might need a bit more squashing.
     - text: Add the cold water, and bring the dough together into a shaggy ball.
+      uses: 250 ml Cold water
     - text: If the dough is warmer than 21ºC / 70ºF let it sit in the fridge for 5 or 10 minutes before proceeding.
     - text: On a large and generously-floured surface, roll out the dough into a roughly 45cm / 17in square.
     - text: Fold the dough into equal thirds, in from one side, then in from the opposite side
@@ -108,10 +112,14 @@ recipe:
   - name: Prepare quiche filling
     items:
     - text: Cook the bacon, fairly crispy, and chop it finely as soon as it has cooled. Cook chopped shallots in the bacon grease.
+      uses: 454 g Bacon, smoked, 3 Shallots, sliced
     - text: Crack the eggs, measure volume as you go. 20 large eggs should add up to ~1000ml.
+      uses: 20 Eggs (large)
     - text: Add the milk to the eggs in the bowl, and whisk until the mixture is uniform.
+      uses: 2000 ml Milk 3%
     - text: Once the blind-baked crust is ready, stir in salt and pepper, then pour a small amount of the egg-milk mixture into the crust, just enough to cover the base, and place it in the oven for one minute on top of a baking sheet. This will help seal any holes left by the fork, which might otherwise leak.
     - text: Remove the crust from the oven, gently pour in the egg-milk mixture. Now sprinkle half the cheese, then all of the bacon, then the rest of the cheese and the chives into the mixture, distributing evenly.
+      uses: 200 g Emmental cheese, grated, 200 g Gruyère cheese, grated, 454 g Bacon, smoked, 1 bunch Chives, chopped
   - name: Bake the quiche
     items:
     - text: Leaving the oven at 350ºF / 175ºC, place the quiche in the oven on top of a baking sheet.

@@ -4,6 +4,7 @@ date: '2021-09-02T10:57:06-04:00'
 lastmod: '2021-09-22T21:52:53-04:00'
 slug: windows-co-installers-sneaky-bloatware-local-privilege-escalation
 url: /2021/09/windows-co-installers-sneaky-bloatware-local-privilege-escalation/
+author: Adam Barnett
 description: Happily, there is a better way. It is possible to tell Windows 10 that actually, no, you don’t want stuff automatically running and installing just because you’ve plugged in a mouse.
 categories:
 - Technology

@@ -15,6 +15,7 @@
     {{- range .times }}<div><dt>{{ .label }}</dt><dd>{{ .value }}</dd></div>{{ end }}
     {{- with .servings }}<div><dt>Servings</dt><dd>{{ . }}</dd></div>{{ end }}
     {{- with .calories }}<div><dt>Calories</dt><dd>{{ . }}</dd></div>{{ end }}
+    {{- with .author }}<div><dt>Author</dt><dd>{{ . }}</dd></div>{{ end }}
   </dl>
   {{- with .equipment }}
   <h3>Equipment</h3>
@@ -36,7 +37,7 @@
   {{- with .name }}<h4>{{ . }}</h4>{{ end }}
   <ol class="recipe-steps">
     {{- range .items }}
-    <li>{{ .text | safeHTML }}{{ with .image }}{{ partial "img.html" (dict "src" . "sizes" "22rem" "widths" (slice 400 800)) }}{{ end }}</li>
+    <li>{{ .text | safeHTML }}{{ with .uses }}<span class="uses">{{ . }}</span>{{ end }}{{ with .image }}{{ partial "img.html" (dict "src" . "sizes" "22rem" "widths" (slice 400 800)) }}{{ end }}</li>
     {{- end }}
   </ol>
   {{- end }}

@@ -4,11 +4,12 @@ date: '2025-03-01T19:01:29-05:00'
 lastmod: '2025-03-01T19:58:19-05:00'
 slug: robot-tears-and-happy-thoughts
 url: /robot-tears-and-happy-thoughts/
+author: Adam Barnett
 description: 'A one hour mix I put together over several weeks back in 2011 centred around music by Luke Vibert and Benn Jordan. I reckon it still holds up today.120bpm 60:00. Enjoy! If this is you Luke or Benn: thank you for the music 🙂 you may not have meant to, but you changed my life'
 wp_id: 2470
 ---
 
-A one hour mix I put together over several weeks back in 2011 centred around music by Luke Vibert and Benn Jordan. I reckon it still holds up today.
+A one hour mix I put together over several weeks back in 2011 centred around music by Luke Vibert and Benn Jordan. I reckon it still holds up today.\
 120bpm 60:00.
 
 Enjoy!

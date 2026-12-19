@@ -20,7 +20,7 @@
     <h1 class="entry-title">{{ .Title }}</h1>
     {{- if $isPost }}
     <ul class="entry-meta">
-      <li>{{ partial "icon.html" "user" }} {{ site.Params.author }}</li>
+      <li>{{ partial "icon.html" "user" }} {{ .Params.author | default site.Params.author }}</li>
       <li>{{ partial "icon.html" "clock" }} <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "January 2, 2006" }}</time></li>
       {{- with .Params.leaf_categories }}
       <li>{{ partial "icon.html" "folder" }} {{ range $i, $c := . }}{{ if $i }} / {{ end }}{{ with site.GetPage (printf "/categories/%s" ($c | urlize)) }}<a href="{{ .RelPermalink }}">{{ $c }}</a>{{ else }}{{ $c }}{{ end }}{{ end }}</li>

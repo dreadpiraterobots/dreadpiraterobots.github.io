@@ -4,6 +4,7 @@ date: '2019-12-11T11:46:00-05:00'
 lastmod: '2021-09-22T10:58:24-04:00'
 slug: who-or-what-is-sawbuck-a-minor-domain-name-mystery
 url: /2019/12/who-or-what-is-sawbuck-a-minor-domain-name-mystery/
+author: Adam Barnett
 description: Has some sinister entity mysteriously hijacked my brand new .blog domain?
 categories:
 - Technology
@@ -33,7 +34,7 @@ Once my domain application was submitted, I searched for the registrar site so I
 >
 > Automattic has been working towards offering .blog domain names almost since its inception, in 2005. Its goal is to offer bloggers across the world a great new name space at a great price — whether they are WordPress users or not.
 >
-> — [About Knock Knock, WHOIS There](https://my.blog/about-knock-knock-whois-there/)
+> <cite>[About Knock Knock, WHOIS There](https://my.blog/about-knock-knock-whois-there/)</cite>
 
 Did it within a decade. Pretty cool.
 
@@ -113,7 +114,7 @@ Of course, there’s an About Us page for Sawbuck on WordPress.com, too:
 >
 > Don’t worry! These aren’t phishing emails. Sawbuck.com is where our ICANN accredited domain name registrar communications originate, while subscription and billing related emails will come directly from a standard wordpress.com email address.
 >
-> — [WordPress.com “What is Sawbuck?”](https://wordpress.com/support/what-is-sawbuck/)
+> <cite>[WordPress.com “What is Sawbuck?”](https://wordpress.com/support/what-is-sawbuck/)</cite>
 
 Not just email, either. Still, the important thing here is that Sawbuck is part of Automattic, and is not some separate entity which has mysteriously hijacked my new domain.
 
@@ -123,10 +124,10 @@ All names have meaning.
 
 > Definition of sawbuck
 >
-> 1. *slang* : a 10-dollar bill
+> 1\. *slang* : a 10-dollar bill\
 > 2. SAWHORSE *especially*: one with X-shaped ends
 >
-> — [Mirriam-Webster “sawbuck”](https://www.merriam-webster.com/dictionary/sawbuck)
+> <cite>[Mirriam-Webster “sawbuck”](https://www.merriam-webster.com/dictionary/sawbuck)</cite>
 
 If a sawbuck is a sawhorse, then a sawbuck is something you work on – a supporting framework for other work – just like a domain is.
 

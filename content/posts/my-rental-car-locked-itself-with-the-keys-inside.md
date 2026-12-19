@@ -4,6 +4,7 @@ date: '2018-08-20T23:41:00-04:00'
 lastmod: '2022-10-13T11:20:25-04:00'
 slug: my-rental-car-locked-itself-with-the-keys-inside
 url: /2018/08/my-rental-car-locked-itself-with-the-keys-inside/
+author: Adam Barnett
 description: 'The lingering sweetness of raspberry ripple was displaced by a sudden pang of ghastly clarity: the key was in the cup holder, the cup holder was attached to the stroller, the stroller was in the SUV, the SUV had locked itself, and we were stranded.'
 categories:
 - Family
@@ -110,7 +111,7 @@ First principle: the driver should never be locked out of the car. Of course, an
 
 > The best situation is just always have [the keys] on you; never trust them to leave them in your vehicle
 >
-> — [CAA spokesperson Angèle Young](https://www.cbc.ca/news/canada/manitoba/automatic-lock-safety-concerns-raised-after-children-trapped-in-cars-1.3191981)
+> <cite>[CAA spokesperson Angèle Young](https://www.cbc.ca/news/canada/manitoba/automatic-lock-safety-concerns-raised-after-children-trapped-in-cars-1.3191981)</cite>
 
 This isn’t bad advice, but it’s totally inadequate. With autolock, the user is punished for not understanding the intentions of the designer. Sure, I made a mistake, but lots of other people will too. It is inevitable that bad things will happen on a regular basis, and so the design is flawed.
 

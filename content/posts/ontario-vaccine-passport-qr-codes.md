@@ -4,6 +4,7 @@ date: '2022-03-23T14:15:00-04:00'
 lastmod: '2022-04-22T16:08:17-04:00'
 slug: ontario-vaccine-passport-qr-codes
 url: /2022/03/ontario-vaccine-passport-qr-codes/
+author: Adam Barnett
 description: I’ve seen what’s in my Ontario vaccine passport QR code, and now so can you.
 categories:
 - Technology
@@ -55,7 +56,7 @@ Immediately, the [SMART Health IT homepage](https://smarthealthit.org/) does a m
 >
 > With [US] federal [investment](https://www.healthit.gov/sites/default/files/factsheets/get-the-facts-about-sharp-program.pdf), SMART on FHIR was developed as an open, free and standards-based API. Innovators use it to write an app once and have it run anywhere in the healthcare system.
 >
-> — [smarthealthit.org](https://smarthealthit.org/)
+> <cite>[smarthealthit.org](https://smarthealthit.org/)</cite>
 
 OK, so we’re looking at an open standard with an API. I will freely admit that this is more promising than what I originally imagined when the Ford government said they’d have this thing ready in 6 weeks.
 
@@ -77,7 +78,7 @@ Wait, what’s Ontario Health?
 
 > Ontario Health is a Crown agency of the Government of Ontario that was established on June 6, 2019. Described as a “super agency”, Ontario Health will oversee much of the administration of the Ontario healthcare system, with the eventual goal of integrating services split between various agencies.
 >
-> — [WP:Ontario Health (agency)](https://en.wikipedia.org/wiki/Ontario_Health_(agency))
+> <cite>[WP:Ontario Health (agency)](https://en.wikipedia.org/wiki/Ontario_Health_(agency))</cite>
 
 How super? Oh, pretty super. Anyway, Ontario Health is the provincial government’s effort, kicked off in 2019, to amalgamate various previous health agencies, and thus unlock vast savings, allegedly.
 
@@ -114,7 +115,7 @@ The script:
 
 > JSON Web Signature (JWS) is a compact signature format intended for space constrained environments such as HTTP Authorization headers and URI query parameters. It represents signed content using JSON [RFC4627] data structures. The JWS signature mechanisms are independent of the type of content being signed, allowing arbitrary content to be signed.
 >
-> — [OpenID JWS specification](https://openid.net/specs/draft-jones-json-web-signature-04.html)
+> <cite>[OpenID JWS specification](https://openid.net/specs/draft-jones-json-web-signature-04.html)</cite>
 
 So, after peeling back multiple layers of encoding (but no encryption) and verifying that the QR code was signed by the Ontario Health private key, we can inspect the contents of the QR code, which are:
 

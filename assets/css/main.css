@@ -152,6 +152,7 @@ figcaption, .gallery-caption { margin-top: .5rem; text-align: center; font-size:
 
 blockquote { margin: 1.75rem 0 1.75rem 2rem; padding: 0 0 0 1.25rem; border-left: 3px solid var(--accent); font-style: italic; }
 blockquote p { margin: .5rem 0; }
+.entry-content > blockquote cite { display: block; font-size: .8em; font-style: normal; }
 .wp-quote, .entry-content > blockquote { font-family: var(--font-type); font-style: normal; font-size: 1rem; }
 .tweet blockquote { font-family: var(--font-body); font-style: italic; }
 .tweet blockquote a { font-style: italic; }
@@ -211,6 +212,7 @@ th, td { border-bottom: 1px solid var(--rule); padding: .4rem .6rem; text-align:
 .recipe .note::before { content: "— "; }
 .recipe-ingredients .amount { font-weight: 600; }
 .recipe-steps li { margin: .5rem 0; }
+.recipe-steps .uses { display: block; font-size: .85em; color: var(--muted-strong); }
 .recipe-steps img { display: block; max-width: 22rem; margin: .5rem 0; }
 
 /* ---------- sidebar ---------- */

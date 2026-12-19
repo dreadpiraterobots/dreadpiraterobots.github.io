@@ -4,6 +4,7 @@ date: '2022-01-25T21:38:50-05:00'
 lastmod: '2022-01-25T21:43:53-05:00'
 slug: windows-10-search-results-blank-blame-bing-cortana
 url: /2022/01/windows-10-search-results-blank-blame-bing-cortana/
+author: Adam Barnett
 description: Start Menu search stopped working. I told Bing and Cortana to take a hike, and it started working again. Weird coincidence.
 categories:
 - Technology
@@ -25,7 +26,7 @@ After a recent reboot of my Windows 10 Pro machine, I noticed that typing into t
 
 A cursory search of the web shows that many, many people have encountered this issue. I’m a keyboard-first user, and I prefer not to touch the mouse unless it’s actually required. My preferred methods to launch apps or files in Windows are:
 
-1. <Windows key> + <number> to launch apps I’ve pinned to the taskbar
+1. &lt;Windows key> + &lt;number> to launch apps I’ve pinned to the taskbar
 2. hit the Windows key and start typing, then use arrow keys and enter to select.
 
 The blank Start Menu search breaks this second way of doing things, and it’s a severe hindrance for me.
@@ -34,7 +35,7 @@ This was apparently a widespread issue back in February 2020, and Microsoft asse
 
 > We are aware of a temporary server-side issue causing Windows search to show a blank box. This issue has been resolved for most users and in some cases, you might need to restart your device. We are working diligently to fully resolve the issue and will provide an update once resolved.
 >
-> — Microsoft Answers
+> <cite>Microsoft Answers</cite>
 
 My immediate question is: why on earth is this a server-side issue? Anyway, let’s fix it first.
 

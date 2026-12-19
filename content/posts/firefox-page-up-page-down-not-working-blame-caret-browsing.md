@@ -4,6 +4,7 @@ date: '2022-08-09T15:39:58-04:00'
 lastmod: '2022-09-02T12:31:57-04:00'
 slug: firefox-page-up-page-down-not-working-blame-caret-browsing
 url: /2022/08/firefox-page-up-page-down-not-working-blame-caret-browsing/
+author: Adam Barnett
 description: When Page Up / Page Down stopped working in Firefox, I found a quick solution, but also learned about an unresolved Mozilla bug old enough to have an undergraduate degree.
 categories:
 - Technology
@@ -33,19 +34,19 @@ Caret browsing can be useful in some contexts, and is an accessibility feature a
 
 Somewhat surprisingly for an accessibility feature, the caret itself can be quite hard to see. Worse, it doesn’t always appear anywhere you can see on a newly-loaded page, as described by a Mozilla Support forums user back in 2013:
 
-> 1) Switching to a page when already in caret mode requires using the mouse to set focus somewhere before caret navigation makes sense. I have tried work arounds using text searching or tabbing but this is both unrelible and unnatural (even tedious).
+> 1\) Switching to a page when already in caret mode requires using the mouse to set focus somewhere before caret navigation makes sense. I have tried work arounds using text searching or tabbing but this is both unrelible and unnatural (even tedious).
 >
-> 2) While in caret mode I sometime loose site of the cursor. I can keep using the arrow keys until the page starts to scroll which tells be that the caret is on the top or bottom edge, but I still can’t see it.
+> 2\) While in caret mode I sometime loose site of the cursor. I can keep using the arrow keys until the page starts to scroll which tells be that the caret is on the top or bottom edge, but I still can’t see it.
 >
-> 3) While scrolling with the arrow keys, the cursor/caret hits a link or heading then further use of the arrow keys increments lines at that “indentation” level, bypassing whole paragraphs of text. I need to use the mouse to reset the caret an area of text.
+> 3\) While scrolling with the arrow keys, the cursor/caret hits a link or heading then further use of the arrow keys increments lines at that “indentation” level, bypassing whole paragraphs of text. I need to use the mouse to reset the caret an area of text.
 >
-> — [“Problems with caret browsing”](https://support.mozilla.org/gl/questions/972727), @arbalest, Mozilla Support forums
+> <cite>[“Problems with caret browsing”](https://support.mozilla.org/gl/questions/972727), @arbalest, Mozilla Support forums</cite>
 
 There are more complaints, but these first three really chime with me. A couple of days after their initial post, @arbalest resolves their own query by noting that at least some of the the strange behaviour of Caret Browsing explained by a bug in Mozilla:
 
 > Caret browsing is not available if there is no selection ranges
 >
-> — [Mozilla Bug 144000](https://bugzilla.mozilla.org/show_bug.cgi?id=144000)
+> <cite>[Mozilla Bug 144000](https://bugzilla.mozilla.org/show_bug.cgi?id=144000)</cite>
 
 ## This is the new bug, just like the old bug
 

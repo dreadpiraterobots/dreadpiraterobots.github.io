@@ -4,6 +4,7 @@ date: '2021-09-08T14:26:19-04:00'
 lastmod: '2022-08-09T13:47:17-04:00'
 slug: did-protonmail-give-up-climate-activists-to-the-french-police
 url: /2021/09/did-protonmail-give-up-climate-activists-to-the-french-police/
+author: Adam Barnett
 description: A lot of people are very unhappy with ProtonMail, accusing them of providing info on a climate activist to the French police so they could make an arrest. Is this actually what happened, though?
 categories:
 - Technology
@@ -56,7 +57,7 @@ Perhaps unsurprisingly, the third point attracted some attention. In what is cer
 >
 > “Switzerland is landlocked”
 >
-> — [“Climate activist arrested after ProtonMail provided his IP address”](https://www.reddit.com/r/ProtonMail/comments/pil6xi/climate_activist_arrested_after_protonmail/hbt6bzi)
+> <cite>[“Climate activist arrested after ProtonMail provided his IP address”](https://www.reddit.com/r/ProtonMail/comments/pil6xi/climate_activist_arrested_after_protonmail/hbt6bzi)</cite>
 
 If only Switzerland had its own international waters!
 

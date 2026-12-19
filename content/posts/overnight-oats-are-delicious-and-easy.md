@@ -4,6 +4,7 @@ date: '2022-06-06T13:14:33-04:00'
 lastmod: '2022-06-06T13:22:28-04:00'
 slug: overnight-oats-are-delicious-and-easy
 url: /2022/06/overnight-oats-are-delicious-and-easy/
+author: Adam Barnett
 description: Delicious, easy, healthy, affordable, and I actually enjoy eating them in the morning.
 categories:
 - Food

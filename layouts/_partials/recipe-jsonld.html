@@ -1,6 +1,6 @@
 {{- /* schema.org Recipe structured data, built from the front matter `recipe` block. */}}
 {{- $p := .page }}{{ $r := .r }}
-{{- $ld := dict "@context" "https://schema.org" "@type" "Recipe" "name" $r.name "description" ($r.summary | default "") "datePublished" ($p.Date.Format "2006-01-02") "author" (dict "@type" "Person" "name" site.Params.author) }}
+{{- $ld := dict "@context" "https://schema.org" "@type" "Recipe" "name" $r.name "description" ($r.summary | default "") "datePublished" ($p.Date.Format "2006-01-02") "author" (dict "@type" "Person" "name" ($r.author | default site.Params.author)) }}
 {{- with $r.image }}{{ $ld = merge $ld (dict "image" (slice (. | absURL))) }}{{ end }}
 {{- with $r.course }}{{ $ld = merge $ld (dict "recipeCategory" .) }}{{ end }}
 {{- with $r.cuisine }}{{ $ld = merge $ld (dict "recipeCuisine" .) }}{{ end }}

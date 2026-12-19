@@ -37,6 +37,8 @@ summaryLength = 40
 [markup]
   [markup.goldmark.renderer]
     unsafe = true   # converted posts contain clean <figure>/<aside> HTML blocks
+  [markup.goldmark.extensions.typographer]
+    disable = true  # keep quotes/dashes exactly as written (no auto curly quotes)
   [markup.highlight]
     noClasses = false   # colours come from assets/css/syntax-{light,dark}.css
     tabWidth = 4

@@ -4,6 +4,7 @@ date: '2022-09-09T14:40:26-04:00'
 lastmod: '2023-10-14T00:23:55-04:00'
 slug: which-is-faster-a-canoe-or-a-mosquito
 url: /2022/09/which-is-faster-a-canoe-or-a-mosquito/
+author: Adam Barnett
 description: We knew an Algonquin backcountry canoe trip in late May would likely be tough going, and it was.
 categories:
 - Family
@@ -62,7 +63,7 @@ The occupants of one tent had to move their whole tent in the middle of the nigh
 
 > If you think you are too small to make a difference, try sleeping with a mosquito.
 >
-> — The Dalai Lama
+> <cite>The Dalai Lama</cite>
 
 It rained all night, more or less. I don’t think any of us slept for more than about 20 minutes at a stretch, and as Day 2 dawned, it was clear that the only smart move was to leave the backcountry 48 hours early. This was not an outcome any of us wanted, but we called time on the expedition before discomfort turned dangerous.
 
@@ -90,7 +91,7 @@ Even though we didn’t get the canoe trip of our dreams this time – far from 
 
 > “It was was fun but mostly it was mosquito bites.”
 >
-> — Max (age 7)
+> <cite>Max (age 7)</cite>
 
 When we go canoe camping, we want steak and sunshine and whisky and stories round a campfire under the stars, and you can’t get that when you’re doing your best to prepare instant noodles for famished children using a wobbly campstove balanced precariously on the forest floor in a downpour while deerflies compete with mosquitoes in an endless game of bite the human.
 

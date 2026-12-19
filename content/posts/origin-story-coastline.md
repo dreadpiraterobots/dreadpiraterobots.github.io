@@ -4,6 +4,7 @@ date: '2023-07-02T22:09:00-05:00'
 lastmod: '2024-01-25T20:15:32-05:00'
 slug: origin-story-coastline
 url: /2023/07/origin-story-coastline/
+author: Adam Barnett
 description: When I know it’s almost time to turn around, I shimmy down the sea defences to the gorse and mudflats. The tide is coming in, but I can afford to stay for a few minutes more.
 categories:
 - Family
@@ -21,9 +22,9 @@ Every so often, it happens: someone assumes I’m Australian. Since moving from 
 
 This only really seems to happen in Canada. It’s usually not a big deal, although a VIA train concierge once didn’t seem quite ready to accept my denial:
 
-**Concierge**: “Are you Australian?”
-**Me** (not Australian): “No.”
-**Concierge** (suspicious): “…but your accent!”
+**Concierge**: “Are you Australian?”\
+**Me** (not Australian): “No.”\
+**Concierge** (suspicious): “…but your accent!”\
 **Me** (still not from Down Under): “I’m pretty sure I’d know if I was Australian.”
 
 A distinct whiff of disappointment. A moment later, the drinks trolley was gone.
@@ -56,7 +57,7 @@ I stride away along the East Quay, past the chandlery, the old pub buildings, va
 
 On further, past neatly stacked crab cages and fading signs painted before I was born, beyond the harbour commissioner’s shed and the shipyard, and out onto the coast path.
 
-<div class="gallery">{{< img src=`/wp-content/uploads/2023/10/IMG_8587.jpg` alt=`A wooden signpost stands in front of a shed. To the left, it says: "Norfolk Coast Path. Stiffkey 3 miles." and to the right it says: "Norfolk Coast Path". The National Trust of England acorn logo is present.` caption=`The Norfolk Coast Path at the east end of Wells-next-the-Sea.` gallery="true" >}}{{< img src=`/wp-content/uploads/2023/10/IMG_8626.jpg` gallery="true" >}}{{< img src=`/wp-content/uploads/2023/10/IMG_8576.jpg` gallery="true" >}}{{< img src=`/wp-content/uploads/2023/10/IMG_8615.jpg` alt=`Nature reclaims rusty remnants of former harbour infrastructure. Sea lavender and grass grow in the foreground, and the boats float in the sea in the background.` caption=`Nature reclaims.` gallery="true" >}}</div>
+<div class="gallery">{{< img src=`/wp-content/uploads/2023/10/IMG_8587.jpg` alt=`A wooden signpost stands in front of a shed. To the left, it says: "Norfolk Coast Path. Stiffkey 3 miles." and to the right it says: "Norfolk Coast Path". The National Trust of England acorn logo is present.` gallery="true" >}}{{< img src=`/wp-content/uploads/2023/10/IMG_8626.jpg` gallery="true" >}}{{< img src=`/wp-content/uploads/2023/10/IMG_8576.jpg` gallery="true" >}}{{< img src=`/wp-content/uploads/2023/10/IMG_8615.jpg` alt=`Nature reclaims rusty remnants of former harbour infrastructure. Sea lavender and grass grow in the foreground, and the boats float in the sea in the background.` gallery="true" >}}</div>
 
 A venerable floating dock breaking apart year by year, with every strange surface uniquely crooked.
 
@@ -66,7 +67,7 @@ I continue east towards Stiffkey, nodding to the occasional dogwalker, otherwise
 
 When I know it’s almost time to turn around, I shimmy down the sea defences to the gorse and mudflats. The tide is coming in, but I can afford to stay for a few minutes more.
 
-<div class="gallery">{{< img src=`/wp-content/uploads/2023/10/IMG_8589.jpg` alt=`A few yachts float in the sea. In the foreground, a gorse-covered bank leads down to the water. In the distance, salt marshes and a few pine trees.` caption=`The marshes and the East Hills.` gallery="true" >}}{{< img src=`/wp-content/uploads/2023/10/IMG_8592.jpg` alt=`Sea wormwood. A tall, thin spearmint green coastal plant.` caption=`Sea wormwood.` gallery="true" >}}{{< img src=`/wp-content/uploads/2023/10/IMG_8590.jpg` gallery="true" >}}{{< img src=`/wp-content/uploads/2023/10/IMG_8599.jpg` gallery="true" >}}{{< img src=`/wp-content/uploads/2023/10/IMG_8588.jpg` alt=`A floating jetty up on land. The words PORT OF WELLS are stencilled on with white paint. The infrastructure of a small harbour town is visible in the background.` caption=`Port of Wells.` gallery="true" >}}{{< img src=`/wp-content/uploads/2023/10/IMG_8581.jpg` gallery="true" >}}</div>
+<div class="gallery">{{< img src=`/wp-content/uploads/2023/10/IMG_8589.jpg` alt=`A few yachts float in the sea. In the foreground, a gorse-covered bank leads down to the water. In the distance, salt marshes and a few pine trees.` gallery="true" >}}{{< img src=`/wp-content/uploads/2023/10/IMG_8592.jpg` alt=`Sea wormwood. A tall, thin spearmint green coastal plant.` gallery="true" >}}{{< img src=`/wp-content/uploads/2023/10/IMG_8590.jpg` gallery="true" >}}{{< img src=`/wp-content/uploads/2023/10/IMG_8599.jpg` gallery="true" >}}{{< img src=`/wp-content/uploads/2023/10/IMG_8588.jpg` alt=`A floating jetty up on land. The words PORT OF WELLS are stencilled on with white paint. The infrastructure of a small harbour town is visible in the background.` gallery="true" >}}{{< img src=`/wp-content/uploads/2023/10/IMG_8581.jpg` gallery="true" >}}</div>
 
 My world is small again. Seashell fragments. Sea wormwood. Marsh mallow. Lax-flowered sea lavender.
 

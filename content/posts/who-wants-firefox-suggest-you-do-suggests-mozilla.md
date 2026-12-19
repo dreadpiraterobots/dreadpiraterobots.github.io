@@ -4,6 +4,7 @@ date: '2021-10-11T12:40:51-04:00'
 lastmod: '2021-11-27T01:57:03-05:00'
 slug: who-wants-firefox-suggest-you-do-suggests-mozilla
 url: /2021/10/who-wants-firefox-suggest-you-do-suggests-mozilla/
+author: Adam Barnett
 description: The product announcement claims that adverts pushed by Firefox Suggest might help users who want to buy sneakers but are somehow still unaware of eBay.
 categories:
 - Technology

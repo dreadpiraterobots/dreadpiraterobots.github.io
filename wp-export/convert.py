@@ -125,13 +125,9 @@ def figure_html(img: Tag, caption: str = "", cls: str = "", gallery: bool = Fals
 
 
 def img_caption(fig: Tag, img: Tag) -> str:
+    """Only captions WordPress actually displayed (a <figcaption>), not hidden media-library captions."""
     fc = fig.find("figcaption")
-    if fc:
-        return inner_html(fc)
-    dc = img.get("data-image-caption", "")
-    if dc:
-        return BeautifulSoup(html.unescape(dc), "html.parser").get_text(" ", strip=True)
-    return ""
+    return inner_html(fc) if fc else ""
 
 
 def conv_image(fig: Tag) -> str:
@@ -268,6 +264,9 @@ def conv_recipe(box: Tag) -> dict:
     def instruction(i: Tag) -> dict:
         t = i.select_one(".wprm-recipe-instruction-text")
         d = {"text": inner_html(t) if t else ""}
+        uses = i.select_one(".wprm-recipe-instruction-ingredients")
+        if uses:
+            d["uses"] = re.sub(r"\s+", " ", uses.get_text("", strip=False)).strip().rstrip(",")
         im = i.select_one(".wprm-recipe-instruction-media img")
         if im:
             d["image"] = best_img_src(im)
@@ -283,6 +282,29 @@ def conv_recipe(box: Tag) -> dict:
 
 # ---------------------------------------------------------------- markdown
 
+def protect_text(soup: BeautifulSoup) -> None:
+    """Stop prose being reinterpreted as Markdown/HTML once converted.
+
+    - `<` in text (e.g. "<Windows key>") would become a raw HTML tag, so keep it as an entity.
+    - A paragraph starting "1)" / "1." / "#" / "-" would become a list or heading, so escape it.
+    """
+    for node in soup.find_all(string=True):
+        if node.find_parent(["code", "pre"]) or "XRAWBLOCK" in node:
+            continue
+        if "<" in node:
+            node.replace_with(NavigableString(node.replace("<", "&lt;")))
+    for block in soup.find_all(["p", "li", "td", "th"]):
+        first = next((n for n in block.descendants if isinstance(n, NavigableString) and n.strip()), None)
+        if first is None or first.find_parent(["code", "pre"]) or "XRAWBLOCK" in first:
+            continue
+        m = re.match(r"^(\s*)(\d+)([.)])(?=\s|$)", first)
+        if m:
+            first.replace_with(NavigableString(f"{m.group(1)}{m.group(2)}\\{m.group(3)}{first[m.end():]}"))
+            continue
+        m = re.match(r"^(\s*)([#>+\-*=])(?=\s|$)", first)
+        if m:
+            first.replace_with(NavigableString(f"{m.group(1)}\\{m.group(2)}{first[m.end():]}"))
+
 class MD(MarkdownConverter):
     def convert_del(self, el, text, *a, **kw):
         return f"~~{text}~~" if text.strip() else ""
@@ -290,7 +312,7 @@ class MD(MarkdownConverter):
     convert_s = convert_del
 
     def convert_cite(self, el, text, *a, **kw):
-        return f"— {text}"
+        return f"<cite>{text}</cite>" if text.strip() else ""
 
 
 def to_markdown(content_html: str, post_slug: str) -> tuple[str, dict | None]:
@@ -334,7 +356,8 @@ def to_markdown(content_html: str, post_slug: str) -> tuple[str, dict | None]:
         img.attrs = {"src": src, "alt": img.get("alt", "")}
 
     fix_links(soup)
-    md = MD(heading_style="ATX", bullets="-", escape_underscores=False, escape_asterisks=False,
+    protect_text(soup)
+    md = MD(heading_style="ATX", newline_style="backslash", bullets="-", escape_underscores=False, escape_asterisks=False,
             code_language="").convert_soup(soup)
 
     def unstash(m):
@@ -344,7 +367,7 @@ def to_markdown(content_html: str, post_slug: str) -> tuple[str, dict | None]:
         return f"\n\n{raw}\n\n"
 
     md = re.sub(r"XRAWBLOCK(\d+)X", unstash, md)
-    md = re.sub(r"[ \t]+\n", "\n", md)
+    md = re.sub(r"[ \t]+\n", "\n", md)  # (line breaks are backslash-style, so this is safe)
     md = re.sub(r"\n{3,}", "\n\n", md).strip() + "\n"
     return md, recipe
 
@@ -364,6 +387,12 @@ def plain(h: str) -> str:
     return html.unescape(re.sub(r"\s+", " ", t)).strip()
 
 
+def hugo_urlize(name: str) -> str:
+    """Approximate Hugo's urlize: the directory a term's _index.md must live in to attach to it.
+    The WordPress slug goes in front matter (`slug:`) so the public URL keeps the old shape."""
+    return re.sub(r"[^\w.\-#+~]", "", name.strip().lower().replace(" ", "-"))
+
+
 def write(path: Path, fm: dict, body: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     y = yaml.safe_dump(fm, sort_keys=False, allow_unicode=True, width=1000)
@@ -376,6 +405,7 @@ def main() -> None:
     tags = {t["id"]: t for t in load("tags")}
     media = {m["id"]: m for m in load("media")}
     comments = load("comments")
+    users = {u["id"]: u["name"] for u in load("users")}
 
     def with_ancestors(ids):
         out = []
@@ -403,6 +433,8 @@ def main() -> None:
             "slug": p["slug"],
             "url": urlparse(p["link"]).path,
         }
+        if p.get("author") in users:
+            fm["author"] = users[p["author"]]
         desc = plain(p["excerpt"]["rendered"])
         if desc:
             fm["description"] = desc
@@ -449,7 +481,7 @@ def main() -> None:
             fm["description"] = c["description"]
         if len(chain) > 1:
             fm["aliases"] = ["/category/" + "/".join(chain) + "/"]
-        write(CONTENT / "categories" / c["slug"] / "_index.md", fm, "")
+        write(CONTENT / "categories" / hugo_urlize(c["name"]) / "_index.md", fm, "")
     for t in tags.values():
         fm = {"title": html.unescape(t["name"]), "slug": t["slug"]}
         if t.get("description"):
@@ -457,7 +489,7 @@ def main() -> None:
         if t["slug"] == "about-me":  # WordPress author archives -> the About tag page
             fm["aliases"] = [f"/author/{u['slug']}/" for u in load("users")]
         if t["count"]:
-            write(CONTENT / "tags" / t["slug"] / "_index.md", fm, "")
+            write(CONTENT / "tags" / hugo_urlize(html.unescape(t["name"])) / "_index.md", fm, "")
 
     if missing_media:
         print("\nMISSING MEDIA (download these):", file=sys.stderr)
