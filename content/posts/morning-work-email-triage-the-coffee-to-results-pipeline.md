@@ -37,7 +37,7 @@ I assign a fate to each unread mail:
 
 To refer back to these emails.
 
-<figure><a href="/wp-content/uploads/2022/07/archive-mail.gif"><img src="/wp-content/uploads/2022/07/archive-mail.gif" alt="An animated GIF showing the process of swiping left to archive an email in Microsoft Outlook on iPhone." width="480" height="344" loading="lazy"></a><figcaption><a href="/author/shallimus/">shallimus</a> | Dread Pirate Robots</figcaption></figure>
+{{< img src=`/wp-content/uploads/2022/07/archive-mail.gif` alt=`An animated GIF showing the process of swiping left to archive an email in Microsoft Outlook on iPhone.` caption=`<a href="/author/shallimus/">shallimus</a> | Dread Pirate Robots` >}}
 
 - **Do nothing.** It’s sort-of-important, and I might want to refer back to it, but I don’t need to respond. This email can sit in my inbox forever, or until an admin complains about my mail quota again.
 

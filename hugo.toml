@@ -71,3 +71,22 @@ summaryLength = 40
     name = "About"
     url = "/tag/about-me/"
     weight = 50
+
+# Images live in static/ (so their old WordPress URLs keep working) and are also mounted
+# into assets/ so Hugo can make resized WebP copies for pages.
+[module]
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "static/wp-content/uploads"
+    target = "assets/wp-content/uploads"
+
+[imaging]
+  resampleFilter = "Lanczos"
+  [imaging.webp]
+    quality = 78
+    hint = "photo"

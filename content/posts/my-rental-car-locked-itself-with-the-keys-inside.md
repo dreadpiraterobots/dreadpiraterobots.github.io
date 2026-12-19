@@ -40,7 +40,7 @@ In short:
 
 Our family holiday this summer was a road trip around England and Scotland. We spent three [mostly] sun-drenched weeks exploring the Cotswolds, the Lake District, the Cairngorms, and North Norfolk. A good time was had by all.
 
-<figure><a href="/wp-content/uploads/2021/03/cotswold-lavender.jpg"><img src="/wp-content/uploads/2021/03/cotswold-lavender.jpg" alt="" width="1198" height="898" loading="lazy"></a><figcaption><a href="/author/shallimus/">shallimus</a> | Dread Pirate Robots Max at Cotswold Lavender</figcaption></figure>
+{{< img src=`/wp-content/uploads/2021/03/cotswold-lavender.jpg` caption=`<a href="/author/shallimus/">shallimus</a> | Dread Pirate Robots Max at Cotswold Lavender` >}}
 
 We don’t own a car. We have arranged our day-to-day lives in Toronto so that we seldom need to drive, and this suits us well. We carry our groceries home in bags and in strollers, we ride bikes, we ride transit, and we walk a lot. Sometimes, we rent cars.
 
@@ -60,7 +60,7 @@ While the rest of the gang finished their ice cream cones, I decided to put the 
 
 I opened the boot of our rental Ford Kuga, and performed some mild Tetris until the stroller fit neatly on top of our other luggage. I closed the boot, and walked over to the rest of the family. I think I may have stolen a taste of Max’s ice cream.
 
-<figure><a href="/wp-content/uploads/2021/03/ford-kuga-locked-out.jpg"><img src="/wp-content/uploads/2021/03/ford-kuga-locked-out.jpg" alt="Ford Kuga locked out" width="1488" height="1117" loading="lazy"></a><figcaption><a href="/author/shallimus/">shallimus</a> | Dread Pirate Robots These doors will soon be locked</figcaption></figure>
+{{< img src=`/wp-content/uploads/2021/03/ford-kuga-locked-out.jpg` alt=`Ford Kuga locked out` caption=`<a href="/author/shallimus/">shallimus</a> | Dread Pirate Robots These doors will soon be locked` >}}
 
 At any rate, I walked back to the car perhaps a minute later, and went to open the boot again, but it was locked. Huh. I walked to the driver’s side door. Locked. This wasn’t right. I tried the other doors. All locked.
 
@@ -84,7 +84,7 @@ Pretty quickly, I decided to call the AA. Better a credit card charge, I reasone
 
 After explaining my predicament to the operator, I was transferred to John, who was calm, sympathetic, and actually a pleasure to speak with, despite presumably spending much of his time on the phone dealing with unfortunate halfwits like myself. Here, surely, was the good omen I badly needed.
 
-<figure><a href="/wp-content/uploads/2018/08/bamburgh.jpg"><img src="/wp-content/uploads/2018/08/bamburgh.jpg" alt="" width="1263" height="947" loading="lazy"></a><figcaption><a href="/author/dreadpir8robots/">Adam Barnett</a> | Dread Pirate Robots By the time we got to Bamburgh Castle, the gates were locked.<br/>Coincidence, or spooky omen? Coincidence. It’s coincidence.</figcaption></figure>
+{{< img src=`/wp-content/uploads/2018/08/bamburgh.jpg` caption=`<a href="/author/dreadpir8robots/">Adam Barnett</a> | Dread Pirate Robots By the time we got to Bamburgh Castle, the gates were locked.<br/>Coincidence, or spooky omen? Coincidence. It’s coincidence.` >}}
 
 John from the AA gathered various details, and arranged for a local AA patrol van to come and find us. My mood lightened when he told me that “someone should be with you in about half an hour”, and I may even have smiled when he told me that the Ford Kuga itself had roadside assistance as part of the manufacturer’s warranty. The hefty charge I was bracing myself to pay would in fact be £0.00.
 
@@ -100,7 +100,7 @@ Sometimes the old ways really are the best. It took him a solid six or seven min
 
 To say I was relieved would be an understatement. In that moment, I could have kissed the AA patrolman, although I managed to restrain myself. Instead, I asked him if there was any rule against me giving him twenty quid as a token of our appreciation, and he agreed that there was nothing illegal about that. We thanked him again, and he went on his way. Soon after that, we were back on the road ourselves.
 
-<figure><a href="/wp-content/uploads/2021/03/moses-trod.jpg"><img src="/wp-content/uploads/2021/03/moses-trod.jpg" alt="" width="1198" height="898" loading="lazy"></a><figcaption><a href="/author/shallimus/">shallimus</a> | Dread Pirate Robots We hiked in the mist beneath Scafell Pike</figcaption></figure>
+{{< img src=`/wp-content/uploads/2021/03/moses-trod.jpg` caption=`<a href="/author/shallimus/">shallimus</a> | Dread Pirate Robots We hiked in the mist beneath Scafell Pike` >}}
 
 ## Autolock: why?
 
@@ -123,7 +123,7 @@ In future, I will do my best to consider very carefully where the keys are any t
 
 So why do many modern cars lock themselves while they sit there? At least one Bavarian car manufacturer describes autolock as a “comfort feature”, which makes no sense to me at all, and has a distinct whiff of empty marketing bullshit. I’m struggling to see how it’s not just a solution looking for a problem.
 
-<figure><a href="/wp-content/uploads/2021/03/cairnwell.jpg"><img src="/wp-content/uploads/2021/03/cairnwell.jpg" alt="A loch nestles amongst the Cairnwell mountains" width="1198" height="898" loading="lazy"></a><figcaption><a href="/author/shallimus/">shallimus</a> | Dread Pirate Robots Picnic above Loch Vrotachan</figcaption></figure>
+{{< img src=`/wp-content/uploads/2021/03/cairnwell.jpg` alt=`A loch nestles amongst the Cairnwell mountains` caption=`<a href="/author/shallimus/">shallimus</a> | Dread Pirate Robots Picnic above Loch Vrotachan` >}}
 
 Convenience vs. safety is always subjective, but having gone through the experience of being locked out, I would rather push a button to lock my car by hand 10,000 times than be locked out just once.
 

@@ -1,0 +1,34 @@
+{{- /*
+  Responsive <img> for anything under /wp-content/uploads/ (or other assets).
+  Args: src (site path), alt, sizes (CSS sizes attr), widths (slice of ints), square (px, CSS size of a
+  square crop), class, lazy (default true).
+  JPEG/PNG become resized WebP copies with a srcset; anything else (e.g. animated GIF) is used as-is.
+*/ -}}
+{{- $src := .src }}
+{{- $alt := .alt | default "" }}
+{{- $r := resources.Get (strings.TrimPrefix "/" $src) }}
+{{- $lazy := ne .lazy false }}
+{{- $attrs := printf ` alt="%s"%s%s decoding="async"` ($alt | htmlEscape) (cond (isset . "class") (printf ` class="%s"` .class) "") (cond $lazy ` loading="lazy"` "") }}
+{{- if and $r (in (slice "image/jpeg" "image/png") $r.MediaType.Type) }}
+  {{- if .square }}
+    {{- $one := $r.Fill (printf "%dx%d webp Center" .square .square) }}
+    {{- $two := $r.Fill (printf "%dx%d webp Center" (mul .square 2) (mul .square 2)) }}
+<img src="{{ $two.RelPermalink }}" srcset="{{ $one.RelPermalink }} 1x, {{ $two.RelPermalink }} 2x" width="{{ .square }}" height="{{ .square }}"{{ $attrs | safeHTMLAttr }}>
+  {{- else }}
+    {{- $set := slice }}{{ $fallback := false }}
+    {{- range (.widths | default (slice 480 800 1200 1680)) }}
+      {{- if le . $r.Width }}
+        {{- $i := $r.Resize (printf "%dx webp" .) }}
+        {{- $set = $set | append (printf "%s %dw" $i.RelPermalink .) }}
+        {{- if or (not $fallback) (le . 1200) }}{{ $fallback = $i }}{{ end }}
+      {{- end }}
+    {{- end }}
+    {{- if not $set }}
+      {{- $fallback = $r.Resize (printf "%dx webp" $r.Width) }}
+      {{- $set = slice (printf "%s %dw" $fallback.RelPermalink $r.Width) }}
+    {{- end }}
+<img src="{{ $fallback.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="{{ .sizes | default "100vw" }}" width="{{ $r.Width }}" height="{{ $r.Height }}"{{ $attrs | safeHTMLAttr }}>
+  {{- end }}
+{{- else }}
+<img src="{{ $src | relURL }}"{{ with $r }} width="{{ .Width }}" height="{{ .Height }}"{{ end }}{{ $attrs | safeHTMLAttr }}>
+{{- end }}

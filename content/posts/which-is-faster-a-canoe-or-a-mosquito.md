@@ -34,7 +34,7 @@ The park also supports a surprising level of forestry – around 1% of the total
 
 Olanna and I got married inside the park. We’ve canoed with friends, with our kids, and just the two of us, as well as individually with other groups. We’ve taken both kids on overnight canoe trips every year since they were babies. Max learned to crawl on a tarp by Guskewau Lake on the Western Uplands hiking trail, which sounds too good to be true but that’s really how it happened back in the summer of 2015. I turned my back for 10 seconds on a baby who hadn’t previously shown much inclination for relocation, and suddenly he was 10 feet away cramming pine needles into his mouth like a golden retriever taking out an unguarded sandwich.
 
-<figure><a href="/wp-content/uploads/2022/09/farm-lake.jpg"><img src="/wp-content/uploads/2022/09/farm-lake.jpg" alt="A woman sits by the shore of an Ontario lake, supervising two young children who are paddling in the lake nearby. The scenery is wild." width="1744" height="1308" loading="lazy"></a><figcaption><a href="/author/dreadpir8robots/">Adam Barnett</a> | Dread Pirate Robots Floating about for fun</figcaption></figure>
+{{< img src=`/wp-content/uploads/2022/09/farm-lake.jpg` alt=`A woman sits by the shore of an Ontario lake, supervising two young children who are paddling in the lake nearby. The scenery is wild.` caption=`<a href="/author/dreadpir8robots/">Adam Barnett</a> | Dread Pirate Robots Floating about for fun` >}}
 
 All this to say that while we’re not exactly voyageurs, we do have some experience planning and enjoying backcountry canoe trips, and the trees and rocks and lakes of Algonquin Park are laden with memory and meaning for us.
 
@@ -82,7 +82,7 @@ Sometimes you have to experience something you already know to learn it more dee
 - **A trip cut short costs about the same as a trip which goes the distance.** I still feel bad that people drove many hours to join the trip, but it was quite literally a wash. I hope to make it up by visiting friends in their neck of the woods one of these days.
 - **Kids are tougher than you think.** It’s not all doom and gloom! Both my own kids (4 and 7) and our friend’s kids (9 and 11) were hardy and managed to find things to enjoy, even if they didn’t love the bugs. So long as we kept them supplied with snacks and drinks, the younger members of the canoe crew were resilient.
 
-<figure><a href="/wp-content/uploads/2022/09/crotch-lake-1.jpg"><img src="/wp-content/uploads/2022/09/crotch-lake-1.jpg" alt="A boy stands ankle deep in a lake. He is holding a canoe paddle and causing ripples across the surface of the lake. Near him are three canoes, flipped over for temporary storage. The shore of the lake is treelined." width="1744" height="1308" loading="lazy"></a><figcaption><a href="/author/dreadpir8robots/">Adam Barnett</a> | Dread Pirate Robots Ripples on the lake provided a peaceful distraction on the morning of Day 2</figcaption></figure>
+{{< img src=`/wp-content/uploads/2022/09/crotch-lake-1.jpg` alt=`A boy stands ankle deep in a lake. He is holding a canoe paddle and causing ripples across the surface of the lake. Near him are three canoes, flipped over for temporary storage. The shore of the lake is treelined.` caption=`<a href="/author/dreadpir8robots/">Adam Barnett</a> | Dread Pirate Robots Ripples on the lake provided a peaceful distraction on the morning of Day 2` >}}
 
 ## Return to nature
 

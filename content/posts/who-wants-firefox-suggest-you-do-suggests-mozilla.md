@@ -53,7 +53,7 @@ In fairness, the Mozilla Support page does a better job of [explaining what’s 
 
 So, Firefox Suggest is on by default and you must opt out if you don’t want it. Mozilla does provide [instructions on how to disable Firefox Suggest](https://support.mozilla.org/en-US/kb/navigate-web-faster-firefox-suggest#w_how-to-manage-firefox-suggest-settings), but it’s still a bit of a letdown to see Mozilla quietly opt us all in while telling us it’s somehow “a faster way to navigate the web”.
 
-<figure><a href="/wp-content/uploads/2021/10/work-ge15032008_1920.jpg"><img src="/wp-content/uploads/2021/10/work-ge15032008_1920.jpg" alt="" width="1920" height="1279" loading="lazy"></a><figcaption><a href="/author/shallimus/">shallimus</a> | Dread Pirate Robots This wheelbarrow wants to tell you about a faster way to navigate the web</figcaption></figure>
+{{< img src=`/wp-content/uploads/2021/10/work-ge15032008_1920.jpg` caption=`<a href="/author/shallimus/">shallimus</a> | Dread Pirate Robots This wheelbarrow wants to tell you about a faster way to navigate the web` >}}
 
 I have to wonder who they’re aiming that phrasing at, because it a) isn’t true and b) sounds like something from an investor brochure. It certainly doesn’t help me feel good about Firefox Suggest.
 

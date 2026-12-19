@@ -2,7 +2,7 @@
 <article class="card box{{ if not .Params.image }} no-image{{ end }}">
   {{- with .Params.image }}
   <div class="card-media">
-    <a href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ . | relURL }}" alt="" loading="lazy"></a>
+    <a href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "img.html" (dict "src" . "sizes" "(min-width: 960px) 390px, (min-width: 720px) 42vw, 100vw" "widths" (slice 400 800 1200)) }}</a>
     {{- with $.Params.image_caption }}<p class="thumb-caption">{{ . }}</p>{{ end }}
   </div>
   {{- end }}

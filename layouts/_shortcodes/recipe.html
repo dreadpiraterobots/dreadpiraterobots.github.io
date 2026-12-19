@@ -2,7 +2,7 @@
 {{- with .Page.Params.recipe }}
 <section class="recipe" id="recipe" aria-labelledby="recipe-name">
   <header class="recipe-head">
-    {{- with .image }}<img class="recipe-image" src="{{ . | relURL }}" alt="" loading="lazy">{{ end }}
+    {{- with .image }}{{ partial "img.html" (dict "src" . "square" 192 "class" "recipe-image") }}{{ end }}
     <div>
       <h2 id="recipe-name">{{ .name }}</h2>
       {{- with .summary }}<p class="recipe-summary">{{ . }}</p>{{ end }}
@@ -36,7 +36,7 @@
   {{- with .name }}<h4>{{ . }}</h4>{{ end }}
   <ol class="recipe-steps">
     {{- range .items }}
-    <li>{{ .text | safeHTML }}{{ with .image }}<img src="{{ . | relURL }}" alt="" loading="lazy">{{ end }}</li>
+    <li>{{ .text | safeHTML }}{{ with .image }}{{ partial "img.html" (dict "src" . "sizes" "22rem" "widths" (slice 400 800)) }}{{ end }}</li>
     {{- end }}
   </ol>
   {{- end }}

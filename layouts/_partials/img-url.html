@@ -1,0 +1,8 @@
+{{- /* Returns the URL of a WebP copy of an uploads image resized to .width (for CSS backgrounds). */ -}}
+{{- $url := .src | relURL }}
+{{- with resources.Get (strings.TrimPrefix "/" .src) }}
+  {{- if in (slice "image/jpeg" "image/png") .MediaType.Type }}
+    {{- $url = (.Resize (printf "%dx webp q65" (int (math.Min $.width .Width)))).RelPermalink }}
+  {{- end }}
+{{- end }}
+{{- return $url }}

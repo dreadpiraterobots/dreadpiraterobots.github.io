@@ -111,16 +111,17 @@ def fix_links(el: Tag) -> None:
         s.unwrap()
 
 
-def figure_html(img: Tag, caption: str = "", cls: str = "") -> str:
+def sc_arg(name: str, value: str) -> str:
+    """Shortcode argument as a raw (backtick) string so quotes and HTML pass through untouched."""
+    value = value.replace("`", "'")
+    return f" {name}=`{value}`" if value else ""
+
+
+def figure_html(img: Tag, caption: str = "", cls: str = "", gallery: bool = False) -> str:
+    """Emit the `img` shortcode, which renders a responsive, captioned <figure>."""
     src = best_img_src(img)
-    alt = esc(img.get("alt", ""))
-    w, h = img.get("width"), img.get("height")
-    if img.get("data-orig-size"):
-        w, h = img["data-orig-size"].split(",")
-    dims = f' width="{w}" height="{h}"' if w and h else ""
-    c = f' class="{cls}"' if cls else ""
-    cap = f"<figcaption>{caption}</figcaption>" if caption else ""
-    return f'<figure{c}><a href="{src}"><img src="{src}" alt="{alt}"{dims} loading="lazy"></a>{cap}</figure>'
+    return ("{{< img" + sc_arg("src", src) + sc_arg("alt", img.get("alt", "")) + sc_arg("caption", caption)
+            + sc_arg("class", cls) + (' gallery="true"' if gallery else "") + " >}}")
 
 
 def img_caption(fig: Tag, img: Tag) -> str:
@@ -137,7 +138,7 @@ def conv_image(fig: Tag) -> str:
     img = fig.find("img")
     if not img:
         return ""
-    cls = "align" + "center" if "aligncenter" in fig.get("class", []) else ""
+    cls = "aligncenter" if "aligncenter" in fig.get("class", []) else ""
     return figure_html(img, img_caption(fig, img), cls)
 
 
@@ -148,7 +149,7 @@ def conv_gallery(el: Tag) -> str:
             continue
         img = fig.find("img")
         if img:
-            items.append(figure_html(img, img_caption(fig, img)))
+            items.append(figure_html(img, img_caption(fig, img), gallery=True))
     cap = el.find("figcaption", class_="blocks-gallery-caption")
     capt = f"<p class=\"gallery-caption\">{inner_html(cap)}</p>" if cap else ""
     return f'<div class="gallery">{"".join(items)}</div>{capt}'

@@ -25,7 +25,7 @@ wp_id: 1528
 
 If you use Page Up and Page Down to navigate longer web pages in Firefox, but it’s suddenly stopped working, or seems to be working on some pages but not others, you’ve probably turned on Caret Browsing. Try hitting F7 and see if that fixes it.
 
-<figure><a href="/wp-content/uploads/2022/08/image-1.png"><img src="/wp-content/uploads/2022/08/image-1.png" alt="Caret Browsing dialog for Firefox.Pressing F7 turns Caret Browing on and off. This feature places a movable cursor in web pages, allowing you to select text with the keyboard. Do you want to turn Caret Browsing on? Yes / No" width="396" height="179" loading="lazy"></a><figcaption>No warning that you’re about to lose Page Up / Page Down functionality, maybe</figcaption></figure>
+{{< img src=`/wp-content/uploads/2022/08/image-1.png` alt=`Caret Browsing dialog for Firefox.Pressing F7 turns Caret Browing on and off. This feature places a movable cursor in web pages, allowing you to select text with the keyboard. Do you want to turn Caret Browsing on? Yes / No` caption=`No warning that you’re about to lose Page Up / Page Down functionality, maybe` >}}
 
 Caret browsing can be useful in some contexts, and is an accessibility feature aimed at people who may find it difficult or impossible to use a mouse.
 

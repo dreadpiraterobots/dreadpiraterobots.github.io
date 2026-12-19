@@ -19,8 +19,8 @@ Dropbox: [Individual MP3s as well as a ZIP containing all of the MP3s](https://w
 
 Photo from 2006, possibly Wrong Music at Brighton but I’m not sure. I look older than this now.
 
-<figure><a href="/wp-content/uploads/2025/03/image.png"><img src="/wp-content/uploads/2025/03/image.png" alt="" width="1242" height="882" loading="lazy"></a><figcaption><a href="/author/dreadpir8robots/">Adam Barnett</a> | Dread Pirate Robots</figcaption></figure>
+{{< img src=`/wp-content/uploads/2025/03/image.png` caption=`<a href="/author/dreadpir8robots/">Adam Barnett</a> | Dread Pirate Robots` >}}
 
 Slightly more recent:
 
-<figure><a href="/wp-content/uploads/2025/03/IMG_1875.jpeg"><img src="/wp-content/uploads/2025/03/IMG_1875.jpeg" alt="" width="1242" height="1080" loading="lazy"></a><figcaption><a href="/author/dreadpir8robots/">Adam Barnett</a> | Dread Pirate Robots</figcaption></figure>
+{{< img src=`/wp-content/uploads/2025/03/IMG_1875.jpeg` caption=`<a href="/author/dreadpir8robots/">Adam Barnett</a> | Dread Pirate Robots` >}}

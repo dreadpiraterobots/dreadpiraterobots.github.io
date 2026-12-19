@@ -1,0 +1,7 @@
+{{- /* Captioned, responsive image that links to the full-size original.
+  {{< img src="/wp-content/uploads/…" alt="…" caption="…" class="aligncenter" gallery="true" >}} */ -}}
+{{- $src := .Get "src" }}
+{{- $gallery := eq (.Get "gallery") "true" }}
+{{- $sizes := cond $gallery "(min-width: 960px) 260px, 50vw" "(min-width: 960px) 800px, 100vw" }}
+{{- $widths := cond $gallery (slice 400 800) (slice 480 800 1200 1680) }}
+<figure{{ with .Get "class" }} class="{{ . }}"{{ end }}><a href="{{ $src | relURL }}">{{ partial "img.html" (dict "src" $src "alt" (.Get "alt") "sizes" $sizes "widths" $widths) }}</a>{{ with .Get "caption" }}<figcaption>{{ . | safeHTML }}</figcaption>{{ end }}</figure>

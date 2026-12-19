@@ -58,7 +58,7 @@ Start Menu search is no longer broken in any combination. Odd.
 
 Anyway, it works. I don’t kid myself that I’ve somehow dodged the all-seeing eye of telemetry leaving my machine just because there’s less unnecessary ‘helpful’ web search clutter showing up now, but I do know which of these two Start Menu search experiences I prefer:
 
-<div class="gallery"><figure><a href="/wp-content/uploads/2022/01/start-search-noweb.png"><img src="/wp-content/uploads/2022/01/start-search-noweb.png" alt="" width="771" height="639" loading="lazy"></a><figcaption><a href="/author/shallimus/">shallimus</a> | Dread Pirate Robots</figcaption></figure><figure><a href="/wp-content/uploads/2022/01/start-search-noweb-nocortana.png"><img src="/wp-content/uploads/2022/01/start-search-noweb-nocortana.png" alt="" width="782" height="634" loading="lazy"></a><figcaption><a href="/author/shallimus/">shallimus</a> | Dread Pirate Robots</figcaption></figure></div>
+<div class="gallery">{{< img src=`/wp-content/uploads/2022/01/start-search-noweb.png` caption=`<a href="/author/shallimus/">shallimus</a> | Dread Pirate Robots` gallery="true" >}}{{< img src=`/wp-content/uploads/2022/01/start-search-noweb-nocortana.png` caption=`<a href="/author/shallimus/">shallimus</a> | Dread Pirate Robots` gallery="true" >}}</div>
 
 One strange thing: the non-web Start Menu search experience doesn’t seem to respect my Dark Mode preference. Weird – I didn’t change *anything at all* between those two screenshots other than those two registry keys and a reboot – but I can live with it.
 
