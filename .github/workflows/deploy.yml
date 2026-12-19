@@ -33,6 +33,15 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v5
 
+      # Resized images are expensive to make and never change for the same source, so keep
+      # Hugo's resource cache between runs. Each run saves a new entry and restores the latest.
+      - name: Cache resized images
+        uses: actions/cache@v4
+        with:
+          path: resources/_gen
+          key: hugo-resources-${{ github.sha }}
+          restore-keys: hugo-resources-
+
       - name: Build
         env:
           HUGO_ENVIRONMENT: production
