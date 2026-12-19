@@ -1,17 +1,18 @@
-<article class="card">
+{{- $n := len (.Params.legacy_comments | default slice) }}
+<article class="card box{{ if not .Params.image }} no-image{{ end }}">
   {{- with .Params.image }}
-  <a class="card-image" href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true">
-    <img src="{{ . | relURL }}" alt="" loading="lazy">
-  </a>
+  <div class="card-media">
+    <a href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ . | relURL }}" alt="" loading="lazy"></a>
+    {{- with $.Params.image_caption }}<p class="thumb-caption">{{ . }}</p>{{ end }}
+  </div>
   {{- end }}
   <div class="card-body">
     {{- partial "meta-cats.html" . }}
     <h2 class="card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-    <p class="card-summary">{{ .Description | default .Summary | plainify | htmlUnescape | truncate 220 }}</p>
-    <p class="meta">
+    <p class="card-summary">{{ .Description | default .Summary | plainify | htmlUnescape | truncate 260 }}</p>
+    <div class="card-bottom">
+      <a class="card-comments" href="{{ .RelPermalink }}#comments">{{ partial "icon.html" "comment" }} {{ $n }} comment{{ if ne $n 1 }}s{{ end }}</a>
       <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
-      {{- with .Params.legacy_comments }} · {{ len . }} comment{{ if ne (len .) 1 }}s{{ end }}{{ end }}
-      · {{ .ReadingTime }} min read
-    </p>
+    </div>
   </div>
 </article>

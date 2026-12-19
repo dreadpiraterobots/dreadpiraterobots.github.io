@@ -1,9 +1,10 @@
+{{ define "banner" }}
+{{- $crumbs := slice }}
+{{- with .Data.Plural }}{{ $crumbs = $crumbs | append (dict "name" (. | humanize) "url" ($.Parent.RelPermalink)) }}{{ end }}
+{{- partial "banner.html" (dict "title" .Title "crumbs" $crumbs) }}
+{{ end }}
 {{ define "main" }}
-<header class="page-header">
-  {{- with .Data.Singular }}<p class="kicker">{{ . | humanize }}</p>{{ end }}
-  <h1>{{ .Title }}</h1>
-  {{- with .Description }}<p>{{ . }}</p>{{ end }}
-</header>
+{{- with .Description }}<div class="box intro"><p>{{ . }}</p></div>{{ end }}
 {{- $pager := .Paginate .RegularPages }}
 <div class="cards">
   {{- range $pager.Pages }}{{ partial "card.html" . }}{{ end }}

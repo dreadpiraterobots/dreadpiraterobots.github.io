@@ -1,10 +1,10 @@
+{{ define "banner" }}{{ partial "banner.html" (dict "title" .Title) }}{{ end }}
 {{ define "main" }}
-<header class="page-header">
-  <h1>{{ .Title }}</h1>
-</header>
-<ul class="term-list">
-  {{- range .Data.Terms.Alphabetical }}
-  <li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a> <span>({{ .Count }})</span></li>
-  {{- end }}
-</ul>
+<div class="box">
+  <ul class="term-list">
+    {{- range .Data.Terms.Alphabetical }}
+    <li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a> <span>({{ .Count }})</span></li>
+    {{- end }}
+  </ul>
+</div>
 {{ end }}

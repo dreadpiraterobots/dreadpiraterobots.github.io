@@ -1,0 +1,13 @@
+{{- /* Dark band under the header. Args: title, image (optional bg), crumbs (optional slice of dict name/url), tag (h1|p) */ -}}
+{{- $tag := .tag | default "h1" }}
+<div class="banner{{ with .image }} has-image{{ end }}"{{ with .image }} style="background-image:url('{{ . | relURL }}')"{{ end }}>
+  <div class="wrap banner-inner">
+    {{- if eq $tag "h1" }}<h1 class="banner-title">{{ .title }}</h1>{{ else }}<p class="banner-title">{{ .title }}</p>{{ end }}
+    {{- with .crumbs }}
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="{{ "/" | relURL }}" aria-label="Home">{{ partial "icon.html" "home" }}</a>
+      {{- range $c := . }}<span class="sep" aria-hidden="true">›</span><a href="{{ $c.url }}">{{ $c.name }}</a>{{ end }}
+    </nav>
+    {{- end }}
+  </div>
+</div>

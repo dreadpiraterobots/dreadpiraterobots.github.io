@@ -1,5 +1,6 @@
+{{- $posts := where site.RegularPages "Section" "posts" }}
 <aside class="sidebar" aria-label="Sidebar">
-  <section class="widget about">
+  <section class="widget box about">
     <h2 class="widget-title">About Me</h2>
     <img src="{{ site.Params.avatar | relURL }}" alt="" width="200" height="200" loading="lazy">
     <h3 class="about-name">Adam BARNETT</h3>
@@ -8,36 +9,44 @@
     <p class="handle"><a rel="me" href="{{ site.Params.mastodon }}">{{ site.Params.mastodonHandle }}</a></p>
   </section>
 
-  <section class="widget">
+  <section class="widget box">
     <h2 class="widget-title">{{ site.Params.cloudHeading | safeHTML }}</h2>
-    <p class="cloud">
-      {{- $max := 1 }}
-      {{- range site.Taxonomies.categories }}{{ if gt .Count $max }}{{ $max = .Count }}{{ end }}{{ end }}
-      {{- range site.Taxonomies.categories.Alphabetical }}
-      {{- $size := add 100 (div (mul 60 (sub .Count 1)) (math.Max 1 (sub $max 1))) }}
+    {{- /* Two clouds, like the old WordPress sidebar: categories (bigger), then tags. */}}
+    {{- range $tax, $range := dict "categories" (slice 100 160) "tags" (slice 62 150) }}
+    {{- $terms := index site.Taxonomies $tax }}
+    {{- $min := 1000 }}{{ $max := 0 }}
+    {{- range $terms }}{{ $min = math.Min $min .Count }}{{ $max = math.Max $max .Count }}{{ end }}
+    {{- $lo := index $range 0 }}{{ $hi := index $range 1 }}
+    <p class="cloud cloud-{{ $tax }}">
+      {{- range $terms.Alphabetical }}
+      {{- $size := $lo }}{{ if gt $max $min }}{{ $size = add $lo (div (mul (sub $hi $lo) (sub .Count $min)) (sub $max $min)) }}{{ end }}
       <a href="{{ .Page.RelPermalink }}" style="font-size:{{ $size }}%" title="{{ .Page.Title }} ({{ .Count }})">{{ .Page.Title }}</a>
       {{- end }}
     </p>
+    {{- end }}
   </section>
 
-  <section class="widget">
+  <section class="widget box">
     <h2 class="widget-title">Latest Capers</h2>
     <ul class="recent">
-      {{- range first 5 (where site.RegularPages "Section" "posts") }}
+      {{- range first 5 $posts }}
+      {{- $n := len (.Params.legacy_comments | default slice) }}
       <li>
-        {{- with .Params.image }}<img src="{{ . | relURL }}" alt="" loading="lazy" width="64" height="64">{{ end }}
-        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+        {{- with .Params.image }}<a href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ . | relURL }}" alt="" loading="lazy" width="68" height="68"></a>{{ end }}
+        <div>
+          <a class="recent-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+          <p class="small-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time> / <a href="{{ .RelPermalink }}#comments">{{ $n }} comment{{ if ne $n 1 }}s{{ end }}</a></p>
+        </div>
       </li>
       {{- end }}
     </ul>
   </section>
 
-  <section class="widget">
+  <section class="widget box">
     <h2 class="widget-title">Classic Blunders</h2>
     <ul class="archives">
-      {{- range (where site.RegularPages "Section" "posts").GroupByDate "2006" }}
-      <li><a href="{{ "archives/" | relURL }}#y{{ .Key }}">{{ .Key }}</a> <span>({{ len .Pages }})</span></li>
+      {{- range $posts.GroupByDate "2006-01" }}
+      <li><a href="{{ "archives/" | relURL }}#m{{ .Key }}">{{ (index .Pages 0).Date.Format "January 2006" }}</a></li>
       {{- end }}
     </ul>
   </section>

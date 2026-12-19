@@ -1,23 +1,34 @@
+{{ define "banner" }}
+{{- if eq .Section "posts" }}
+  {{- $crumbs := slice
+      (dict "name" (.Date.Format "2006") "url" (printf "%s#y%s" ("archives/" | relURL) (.Date.Format "2006")))
+      (dict "name" (.Date.Format "January") "url" (printf "%s#m%s" ("archives/" | relURL) (.Date.Format "2006-01"))) }}
+  {{- with index (.Params.leaf_categories | default slice) 0 }}
+    {{- with site.GetPage (printf "/categories/%s" (. | urlize)) }}{{ $crumbs = $crumbs | append (dict "name" .Title "url" .RelPermalink) }}{{ end }}
+  {{- end }}
+  {{- partial "banner.html" (dict "title" .Title "image" .Params.image "crumbs" $crumbs "tag" "p") }}
+{{- else }}
+  {{- partial "banner.html" (dict "title" .Title "tag" "p") }}
+{{- end }}
+{{ end }}
+
 {{ define "main" }}
 {{- $isPost := eq .Section "posts" }}
-<article class="entry">
+{{- $n := len (.Params.legacy_comments | default slice) }}
+<article class="entry box">
   <header class="entry-header">
-    {{- if $isPost }}{{ partial "meta-cats.html" . }}{{ end }}
     <h1 class="entry-title">{{ .Title }}</h1>
     {{- if $isPost }}
-    <p class="meta">
-      <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "January 2, 2006" }}</time>
-      · {{ .ReadingTime }} min read
-      {{- with .Params.legacy_comments }} · <a href="#comments">{{ len . }} comment{{ if ne (len .) 1 }}s{{ end }}</a>{{ end }}
-    </p>
+    <ul class="entry-meta">
+      <li>{{ partial "icon.html" "user" }} {{ site.Params.author }}</li>
+      <li>{{ partial "icon.html" "clock" }} <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "January 2, 2006" }}</time></li>
+      {{- with .Params.leaf_categories }}
+      <li>{{ partial "icon.html" "folder" }} {{ range $i, $c := . }}{{ if $i }} / {{ end }}{{ with site.GetPage (printf "/categories/%s" ($c | urlize)) }}<a href="{{ .RelPermalink }}">{{ $c }}</a>{{ else }}{{ $c }}{{ end }}{{ end }}</li>
+      {{- end }}
+      <li>{{ partial "icon.html" "comment" }} <a href="#comments">{{ $n }} Comment{{ if ne $n 1 }}s{{ end }}</a></li>
+    </ul>
     {{- end }}
   </header>
-  {{- with .Params.image }}
-  <figure class="featured">
-    <img src="{{ . | relURL }}" alt="{{ $.Params.image_alt | default "" }}">
-    {{- with $.Params.image_caption }}<figcaption>{{ . }}</figcaption>{{ end }}
-  </figure>
-  {{- end }}
   <div class="entry-content">
     {{ .Content }}
   </div>

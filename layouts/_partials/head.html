@@ -1,5 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
 {{- $title := cond .IsHome (printf "%s – %s" site.Title site.Params.tagline) (printf "%s – %s" .Title site.Title) }}
 <title>{{ $title }}</title>
 {{- $desc := .Description | default (cond .IsPage .Summary site.Params.description) | plainify | htmlUnescape | truncate 300 }}
@@ -39,7 +41,7 @@
 {{- end }}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Eczar:wght@400;600&family=Special+Elite&display=swap">
-{{- $css := resources.Get "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Eczar:wght@400;600;700&family=Special+Elite&display=swap">
+{{- $css := slice (resources.Get "css/main.css") (resources.Get "css/syntax.css") | resources.Concat "css/site.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 {{- with .Params.recipe }}{{ partial "recipe-jsonld.html" (dict "page" $ "r" .) }}{{ end }}

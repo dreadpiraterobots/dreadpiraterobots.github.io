@@ -1,3 +1,4 @@
+{{ define "banner" }}{{ partial "banner.html" (dict "title" site.Params.tagline "tag" "p") }}{{ end }}
 {{ define "main" }}
 <h1 class="visually-hidden">{{ site.Title }}</h1>
 {{- $pager := .Paginate (where site.RegularPages "Section" "posts") }}

@@ -38,8 +38,7 @@ summaryLength = 40
   [markup.goldmark.renderer]
     unsafe = true   # converted posts contain clean <figure>/<aside> HTML blocks
   [markup.highlight]
-    style = "monokai"
-    noClasses = true
+    noClasses = false   # colours come from assets/css/syntax-{light,dark}.css
     tabWidth = 4
 
 [outputs]
