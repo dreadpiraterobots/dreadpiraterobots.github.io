@@ -11,19 +11,22 @@
 
   <section class="widget box">
     <h2 class="widget-title">{{ site.Params.cloudHeading | safeHTML }}</h2>
-    {{- /* Two clouds, like the old WordPress sidebar: categories (bigger), then tags. */}}
-    {{- range $tax, $range := dict "categories" (slice 100 160) "tags" (slice 62 150) }}
-    {{- $terms := index site.Taxonomies $tax }}
+    {{- /* Categories in Amatic SC, sized by post count; tags in one small typewriter size
+          (nearly every tag is used once, so sizing tags by count would mean nothing). */}}
+    {{- $cats := site.Taxonomies.categories }}
     {{- $min := 1000 }}{{ $max := 0 }}
-    {{- range $terms }}{{ $min = math.Min $min .Count }}{{ $max = math.Max $max .Count }}{{ end }}
-    {{- $lo := index $range 0 }}{{ $hi := index $range 1 }}
-    <p class="cloud cloud-{{ $tax }}">
-      {{- range $terms.Alphabetical }}
-      {{- $size := $lo }}{{ if gt $max $min }}{{ $size = add $lo (div (mul (sub $hi $lo) (sub .Count $min)) (sub $max $min)) }}{{ end }}
-      <a href="{{ .Page.RelPermalink }}" style="font-size:{{ $size }}%" title="{{ .Page.Title }} ({{ .Count }})">{{ .Page.Title }}</a>
+    {{- range $cats }}{{ $min = math.Min $min .Count }}{{ $max = math.Max $max .Count }}{{ end }}
+    <p class="cloud cloud-categories">
+      {{- range $cats.Alphabetical }}
+      {{- $size := 1.5 }}{{ if gt $max $min }}{{ $size = add 1.5 (mul 0.9 (div (float (sub .Count $min)) (float (sub $max $min)))) }}{{ end }}
+      <a href="{{ .Page.RelPermalink }}" style="font-size:{{ printf "%.2f" $size }}rem" title="{{ .Page.Title }}: {{ .Count }} post{{ if ne .Count 1 }}s{{ end }}">{{ .Page.Title }}</a>
       {{- end }}
     </p>
-    {{- end }}
+    <p class="cloud cloud-tags">
+      {{- range site.Taxonomies.tags.Alphabetical }}
+      <a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a>
+      {{- end }}
+    </p>
   </section>
 
   <section class="widget box">

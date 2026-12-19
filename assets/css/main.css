@@ -225,9 +225,12 @@ th, td { border-bottom: 1px solid var(--rule); padding: .4rem .6rem; text-align:
 .about p { margin: 0 0 1.1rem; }
 .about a { text-decoration: none; }
 .handle { font-size: .62em; }
-.cloud { margin: 0 0 .5rem; line-height: 1.75; letter-spacing: .5px; }
-.cloud a { display: inline-block; margin-right: .5rem; text-decoration: none; color: var(--heading); line-height: 1.5; }
+.cloud { display: flex; flex-wrap: wrap; justify-content: center; margin: 0; }
+.cloud a { color: var(--heading); text-decoration: none; }
 .cloud a:hover { color: var(--accent); }
+.cloud-categories { align-items: baseline; gap: 0 .9rem; font-family: var(--font-display); font-weight: 700; line-height: 1.15; letter-spacing: .5px; }
+.cloud-tags { gap: .35rem .9rem; margin-top: 1.2rem; padding-top: 1.1rem; border-top: 1px solid var(--rule); font-family: var(--font-type); font-size: .72rem; line-height: 1.45; text-transform: uppercase; letter-spacing: 1.2px; }
+.cloud-tags a { color: var(--text); }
 .recent { list-style: none; margin: 0; padding: 0; }
 .recent li { display: flex; align-items: center; gap: 1.1rem; padding: 1.1rem 0; border-top: 1px solid var(--rule); }
 .recent li:first-child { padding-top: 0; border-top: 0; }
