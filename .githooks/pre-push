@@ -1,6 +1,7 @@
 #!/bin/sh
-# Refuse to push while any content is marked as a draft: this repo is public,
-# so anything pushed is readable on GitHub even if Hugo doesn't publish it.
+# Runs before every `git push`. This repo is public, so anything pushed is readable on GitHub.
+
+# 1. Refuse to push drafts (Hugo won't publish them, but GitHub would show the source).
 drafts=$(git grep -lE '^draft:[[:space:]]*true' HEAD -- content/ 2>/dev/null | sed 's/^HEAD://')
 if [ -n "$drafts" ]; then
   echo "pre-push: refusing to push; these files are still drafts:" >&2
@@ -8,4 +9,19 @@ if [ -n "$drafts" ]; then
   echo "Finish them (remove 'draft: true') or keep them out of the pushed branch." >&2
   echo "Override with: git push --no-verify" >&2
   exit 1
+fi
+
+# 2. Build the site and run the same checks CI runs, so mistakes are caught before pushing.
+if command -v hugo >/dev/null 2>&1; then
+  if ! hugo --gc --minify --quiet; then
+    echo "pre-push: hugo build failed" >&2; exit 1
+  fi
+  if ! python3 tests/check_site.py >/tmp/dpr-check.$$ 2>&1; then
+    grep -E '^(FAIL|        )' /tmp/dpr-check.$$ >&2; rm -f /tmp/dpr-check.$$
+    echo "pre-push: site checks failed (see above). Fix, or override with: git push --no-verify" >&2
+    exit 1
+  fi
+  rm -f /tmp/dpr-check.$$
+else
+  echo "pre-push: hugo not installed; skipping local checks (CI will still run them)" >&2
 fi

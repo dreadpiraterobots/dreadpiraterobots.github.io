@@ -181,7 +181,13 @@ for md in (ROOT / "content/posts").glob("*.md"):
     def listval(key):
         m = re.search(rf"^{key}:\n((?:- .*\n)+)", text, re.M)
         return [x[2:].strip().strip("'\"") for x in m.group(1).splitlines()] if m else []
-    posts[fm["url"]] = {"date": datetime.fromisoformat(fm["date"]), "title": fm["title"],
+    try:
+        pdate = datetime.fromisoformat(fm["date"])
+    except (KeyError, ValueError):
+        continue  # reported by the front-matter check
+    if pdate.tzinfo and pdate > datetime.now().astimezone():
+        continue  # future-dated: Hugo does not build it yet (reported by the front-matter check)
+    posts[fm["url"]] = {"date": pdate, "title": fm["title"],
                         "categories": listval("categories"), "tags": listval("tags"), "md": md.name}
 
 # ------------------------------------------------------------------ checks
@@ -229,7 +235,10 @@ for url, info in posts.items():
             problems.append(f"{url}: 'Older' -> {href} ({other['date']:%Y-%m-%d})")
 newest, oldest = max(posts, key=lambda u: posts[u]["date"]), min(posts, key=lambda u: posts[u]["date"])
 for url, banned in ((newest, "Newer"), (oldest, "Older")):
-    labels = [t for h, n, t in parsed[resolve(url)].links if "post-nav" in n]
+    f = resolve(url)
+    if f not in parsed:
+        continue
+    labels = [t for h, n, t in parsed[f].links if "post-nav" in n]
     if any(t.startswith(banned) for t in labels):
         problems.append(f"{url}: should have no '{banned}' link")
 check("Newer/Older post links follow dates", problems)
@@ -398,17 +407,67 @@ for f, page in parsed.items():
                     problems.append(f"{f.relative_to(PUB)}: Recipe missing {key}")
 check("structured data is valid", problems)
 
-# 11. Source content: every post has a title, date and a /YYYY/MM/slug/ URL matching its date.
+# 11. Post front matter: the mistakes a new post is likely to make.
 problems = []
-for url, info in posts.items():
-    m = re.fullmatch(r"/(\d{4})/(\d{2})/[\w-]+/", url)
+known_cats = {front_matter(f).get("title") for f in (ROOT / "content/categories").glob("*/_index.md")}
+all_tags = defaultdict(set)   # normalised tag -> spellings used
+now = datetime.now().astimezone()
+seen_urls, seen_titles = {}, {}
+for md in sorted((ROOT / "content/posts").glob("*.md")):
+    fm, text, name = front_matter(md), md.read_text(), md.name
+    if fm.get("draft") == "true":
+        continue
+    def lst(key):
+        m = re.search(rf"^{key}:\n((?:- .*\n)+)", text, re.M)
+        return [x[2:].strip().strip("'\"") for x in m.group(1).splitlines()] if m else []
+    for key in ("title", "date", "url", "description"):
+        if not fm.get(key):
+            problems.append(f"{name}: missing {key}")
+    url, title = fm.get("url", ""), fm.get("title", "")
+    try:
+        date = datetime.fromisoformat(fm.get("date", ""))
+    except ValueError:
+        problems.append(f"{name}: date {fm.get('date')!r} is not ISO 8601 (e.g. 2027-01-05T09:00:00-05:00)")
+        continue
+    if date.tzinfo is None:
+        problems.append(f"{name}: date has no timezone offset (add e.g. -05:00)")
+    elif date > now:
+        problems.append(f"{name}: date {date:%Y-%m-%d %H:%M} is in the future, so Hugo will not publish it yet")
+    m = re.fullmatch(r"/(\d{4})/(\d{2})/[a-z0-9-]+/", url)
     if not m:
-        problems.append(f"{info['md']}: url {url!r} is not /YYYY/MM/slug/")
-    elif (int(m.group(1)), int(m.group(2))) != (info["date"].year, info["date"].month):
-        problems.append(f"{info['md']}: url {url} does not match date {info['date']:%Y-%m}")
-    if not info["title"]:
-        problems.append(f"{info['md']}: no title")
-check("post front matter is consistent", problems)
+        problems.append(f"{name}: url {url!r} should look like /YYYY/MM/lowercase-slug/")
+    elif (int(m.group(1)), int(m.group(2))) != (date.year, date.month):
+        problems.append(f"{name}: url {url} does not match date {date:%Y-%m}")
+    if url in seen_urls:
+        problems.append(f"{name}: url {url} is also used by {seen_urls[url]}")
+    seen_urls[url] = name
+    if title.lower() in seen_titles:
+        problems.append(f"{name}: title duplicates {seen_titles[title.lower()]}")
+    seen_titles[title.lower()] = name
+    desc = fm.get("description", "")
+    if len(desc) > 300:
+        problems.append(f"{name}: description is {len(desc)} chars; keep it under 300 for cards and previews")
+    cats, leaf = lst("categories"), lst("leaf_categories")
+    if not cats:
+        problems.append(f"{name}: no categories")
+    for c in cats + leaf:
+        if c not in known_cats:
+            problems.append(f"{name}: unknown category {c!r} (typo? to add a new one, create content/categories/<slug>/_index.md)")
+    for c in leaf:
+        if c not in cats:
+            problems.append(f"{name}: leaf_categories {c!r} is not in categories")
+    for t in lst("tags"):
+        all_tags[re.sub(r"[^a-z0-9]", "", t.lower())].add(t)
+    img = fm.get("image")
+    if img:
+        if not (ROOT / "static" / img.lstrip("/")).is_file() and not (ROOT / "assets" / img.lstrip("/")).is_file():
+            problems.append(f"{name}: image {img} does not exist under static/")
+        if not fm.get("image_alt") and not fm.get("wp_id"):  # migrated posts are grandfathered
+            problems.append(f"{name}: image has no image_alt (describe it for screen readers)")
+for key, spellings in all_tags.items():
+    if len(spellings) > 1:
+        problems.append(f"tag spelled more than one way: {sorted(spellings)} (pick one)")
+check("post front matter is complete and consistent", problems)
 
 print()
 if failures:
