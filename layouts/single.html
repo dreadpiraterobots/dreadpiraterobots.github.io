@@ -36,8 +36,9 @@
     <p class="tags">{{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a> {{ end }}</p>
     {{- end }}
     <nav class="post-nav" aria-label="More posts">
-      {{- with .PrevInSection }}<a rel="next" href="{{ .RelPermalink }}"><span>Newer</span>{{ .Title }}</a>{{ else }}<span></span>{{ end }}
-      {{- with .NextInSection }}<a rel="prev" href="{{ .RelPermalink }}"><span>Older</span>{{ .Title }}</a>{{ end }}
+      {{- /* Posts sort newest first, so Hugo's "Next" is the newer post and "Prev" the older one. */}}
+      {{- with .NextInSection }}<a href="{{ .RelPermalink }}"><span>Newer</span>{{ .Title }}</a>{{ else }}<span></span>{{ end }}
+      {{- with .PrevInSection }}<a href="{{ .RelPermalink }}"><span>Older</span>{{ .Title }}</a>{{ end }}
     </nav>
   </footer>
   {{- end }}
