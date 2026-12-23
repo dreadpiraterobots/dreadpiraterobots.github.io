@@ -52,6 +52,10 @@ jobs:
         # GitHub Pages only serves index.html for directory URLs, so /feed/ gets a copy of the RSS.
         run: mkdir -p public/feed && cp public/index.xml public/feed/index.html
 
+      - name: Test the built site
+        # Fails the run (so nothing is deployed) if any check fails. See tests/check_site.py.
+        run: python3 tests/check_site.py
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./public

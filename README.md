@@ -34,6 +34,21 @@ Markdown is the default. You can still write raw HTML for things like `<figure>`
 put `{{</* recipe */>}}`. `content/posts/overnight-oats-are-delicious-and-easy.md` is a full example, and
 it also produces schema.org `Recipe` data for search engines.
 
+## Tests
+
+`tests/check_site.py` checks the built site and runs on every deploy; if it fails, nothing is
+published. Run it locally before pushing:
+
+```sh
+hugo --gc --minify && python3 tests/check_site.py
+```
+
+It checks that internal links, images and `srcset` entries resolve; Newer/Older links and home
+pagination follow post dates; every post/page is on its category and tag pages (and every old
+WordPress term still lists what it did); old WordPress URLs still work; feeds and the sitemap are
+valid; pages are indexable with canonical URLs on the real domain; images have alt and dimensions;
+structured data parses; and post URLs match their dates.
+
 ## This repo is public
 
 Anything pushed is readable on GitHub, even posts Hugo doesn't publish. Keep unfinished posts local
