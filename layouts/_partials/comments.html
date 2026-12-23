@@ -1,15 +1,15 @@
-{{- /* Comments carried over from WordPress. Rendered statically; new comments go by Mastodon. */}}
+{{- /* Comments carried over from WordPress, shown read-only. Commenting is closed. */}}
 {{- $all := .Params.legacy_comments }}
 <section class="comments" id="comments">
-  <h2>{{ with $all }}{{ len . }} comment{{ if ne (len .) 1 }}s{{ end }}{{ else }}Comments{{ end }}</h2>
   {{- with $all }}
+  <h2>{{ len . }} comment{{ if ne (len .) 1 }}s{{ end }}</h2>
   <ol class="comment-list">
     {{- range where . "parent" 0 }}
     {{- template "comment" (dict "c" . "all" $all) }}
     {{- end }}
   </ol>
   {{- end }}
-  <p class="comment-cta">Comments are closed on the archive, but I'd love to hear from you: reply to me on Mastodon at <a href="{{ site.Params.mastodon }}">{{ site.Params.mastodonHandle }}</a>.</p>
+  <p class="comment-cta">Comments are now closed.</p>
 </section>
 
 {{- define "comment" }}
