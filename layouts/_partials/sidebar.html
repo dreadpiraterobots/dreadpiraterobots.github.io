@@ -33,12 +33,11 @@
     <h2 class="widget-title">Latest Capers</h2>
     <ul class="recent">
       {{- range first 5 $posts }}
-      {{- $n := len (.Params.legacy_comments | default slice) }}
       <li>
         {{- with .Params.image }}<a href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "img.html" (dict "src" . "square" 68) }}</a>{{ end }}
         <div>
           <a class="recent-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
-          <p class="small-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time> / <a href="{{ .RelPermalink }}#comments">{{ $n }} comment{{ if ne $n 1 }}s{{ end }}</a></p>
+          <p class="small-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></p>
         </div>
       </li>
       {{- end }}

@@ -117,9 +117,7 @@ h4, h5, h6 { color: var(--heading); }
 .card-title a { color: var(--heading); text-decoration: none; }
 .card-title a:hover { color: var(--accent); }
 .card-summary { margin: 0 0 15px; }
-.card-bottom { display: flex; justify-content: space-between; gap: 1rem; margin-top: auto; padding-top: 15px; border-top: 1px solid var(--rule); font-size: .7rem; font-weight: 600; letter-spacing: .6px; line-height: 1.2; text-transform: uppercase; color: var(--muted); }
-.card-comments { color: var(--muted); text-decoration: none; }
-.card-comments .icon { margin-right: .35rem; }
+.card-bottom { display: flex; justify-content: flex-start; gap: 1rem; margin-top: auto; padding-top: 15px; border-top: 1px solid var(--rule); font-size: .7rem; font-weight: 600; letter-spacing: .6px; line-height: 1.2; text-transform: uppercase; color: var(--muted); }
 
 .pager { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding: 20px 30px; background: var(--box); font-size: .95rem; color: var(--muted-strong); }
 .intro { margin-bottom: 20px; }
@@ -185,15 +183,6 @@ th, td { border-bottom: 1px solid var(--rule); padding: .4rem .6rem; text-align:
 .post-nav a:last-child:not(:first-child) { text-align: right; }
 .post-nav span { display: block; font-size: .7rem; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
 
-.comments { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
-.comments h2 { font-size: 2.2rem; margin: 0 0 1rem; }
-.comment-list, .children { list-style: none; padding: 0; margin: 0; }
-.children { margin-left: 1.5rem; padding-left: 1rem; border-left: 2px solid var(--rule); }
-.comment { margin: 1rem 0; }
-.comment-meta { margin: 0; font-size: .95rem; }
-.comment-meta a { color: var(--muted); font-size: .8rem; margin-left: .5rem; text-decoration: none; text-transform: uppercase; letter-spacing: .6px; }
-.comment-body p { margin: .25rem 0; }
-.comment-cta { color: var(--muted-strong); font-size: .95rem; }
 
 /* ---------- recipe ---------- */
 .recipe { margin: 2.5rem 0; padding: 1.5rem; border: 1px solid var(--rule); background: var(--page); }
@@ -257,12 +246,13 @@ th, td { border-bottom: 1px solid var(--rule); padding: .4rem .6rem; text-align:
 
 /* ---------- footer ---------- */
 .site-footer { background: var(--header-bg); color: var(--header-text); text-align: center; padding: 2rem 1rem; }
-.motto { display: inline-block; margin: 0; transform: scaleX(-1); font-family: var(--font-body); font-size: 1.6rem; letter-spacing: .05em; }
-.colophon { margin: .75rem 0 0; font-size: .85rem; color: #aaa; }
-.colophon a { color: #ddd; }
+.motto { display: inline-block; margin: 0; transform: scaleX(-1); font-family: "Cinzel Decorative", "Trajan Pro", Georgia, serif; font-size: 1.125rem; letter-spacing: .06em; color: #7a7a7a; }
+.colophon { margin: .6rem 0 0; font-size: .75rem; color: #6a6a6a; }
+.colophon a { color: #858585; }
+.colophon a:hover { color: var(--accent); }
 
 @media print {
-  .site-header, .banner, .sidebar, .site-footer, .comments, .post-nav, .recipe-print, .theme-toggle { display: none; }
+  .site-header, .banner, .sidebar, .site-footer, .post-nav, .recipe-print, .theme-toggle { display: none; }
   body { background: #fff; }
   .layout { display: block; }
   body:has(.recipe) .entry > :not(.entry-content), body:has(.recipe) .entry-content > :not(.recipe) { display: none; }

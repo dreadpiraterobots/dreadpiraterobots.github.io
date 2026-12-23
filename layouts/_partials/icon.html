@@ -1,9 +1,8 @@
-{{- /* Tiny inline line icons (stroke = currentColor). Usage: partial "icon.html" "comment" */ -}}
+{{- /* Tiny inline line icons (stroke = currentColor). Usage: partial "icon.html" "user" */ -}}
 {{- $paths := dict
   "user" `<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>`
   "clock" `<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>`
   "folder" `<path d="M3 6h6l2 2h10v11H3z"/>`
-  "comment" `<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.4A8 8 0 1 1 21 12z"/>`
   "home" `<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>`
 -}}
 <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ index $paths . | safeHTML }}</svg>
