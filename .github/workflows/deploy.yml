@@ -45,7 +45,8 @@ jobs:
       - name: Build
         env:
           HUGO_ENVIRONMENT: production
-        run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+        # baseURL comes from hugo.toml (https://dreadpiraterobots.ca/), the site's permanent home.
+        run: hugo --gc --minify
 
       - name: Keep the old WordPress feed URL working
         # GitHub Pages only serves index.html for directory URLs, so /feed/ gets a copy of the RSS.
