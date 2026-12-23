@@ -30,6 +30,7 @@ CONTENT = ROOT / "content"
 STATIC = ROOT / "static"
 SITE = "dreadpiraterobots.ca"
 SKIP_PAGES = {"home-2"}  # leftover theme demo page
+KEEP_COMMENTS = False  # the site's old WordPress comments are not carried over
 
 # Content bugs already present on the WordPress site, fixed during conversion.
 FIXUPS = {
@@ -455,7 +456,7 @@ def main() -> None:
                 fm["image_alt"] = alt
         if recipe:
             fm["recipe"] = recipe
-        cs = [c for c in comments if c["post"] == p["id"]]
+        cs = [c for c in comments if c["post"] == p["id"]] if KEEP_COMMENTS else []
         if cs:
             fm["legacy_comments"] = [{
                 "id": c["id"], "parent": c["parent"], "author": c["author_name"],

@@ -22,19 +22,6 @@ tags:
 image: /wp-content/uploads/2022/10/snail-gb41ffa1b1_1920.jpg
 image_caption: My efforts to understand are complicated by the sound of snails whizzing by
 image_alt: A snail sits on top of a twig
-legacy_comments:
-- id: 23
-  parent: 0
-  author: Nick
-  author_url: null
-  date: '2022-11-11T01:30:42-05:00'
-  content: <p>V. interesting article &#8211; shall forward to part 2</p>
-- id: 24
-  parent: 23
-  author: Adam Barnett
-  author_url: null
-  date: '2022-11-11T01:37:14-05:00'
-  content: <p>Thanks Nick! Another thing I don&#8217;t know enough about is firewalls, so I&#8217;ll be checking out your site as well.</p>
 wp_id: 1682
 ---
 
